@@ -73,6 +73,8 @@ export default {
           cream: 'var(--wb-cream)',
           ink: 'var(--wb-ink)',
           'ink-muted': 'var(--wb-ink-muted)',
+          body: 'var(--wb-body)',
+          amber: 'var(--wb-amber)',
           'on-navy': 'var(--wb-on-navy)',
           'on-navy-muted': 'var(--wb-on-navy-muted)',
           rule: 'var(--wb-rule-on-navy)',

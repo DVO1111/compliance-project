@@ -58,9 +58,22 @@
   --wb-on-navy-muted: #bbc3db; /* footer links, "Lagos, Nigeria", chevrons */
   --wb-rule-on-navy: rgba(187, 195, 219, 0.25); /* footer divider rules */
 
+  /* Body copy on white. A different, darker grey from --wb-ink-muted: the
+     dropdown's one-line descriptions are #6E6E73, running body text on a
+     page is #4A4A51. Both measured; do not collapse them into one. */
+  --wb-body: #4a4a51;
+
   /* ── Green ──────────────────────────────────────────────────────────── */
-  --wb-green: #3e7a41; /* Request a Demo button; the mono eyebrow on white */
+  --wb-green: #3e7a41; /* Request a Demo button; the mono eyebrow on white;
+                          and the full-bleed closing band, which every page
+                          type ends with — see ClosingBand */
   --wb-mint: #8fd196; /* the open menu trigger's label, on navy */
+
+  /* The status dot. Read from the icon's own stroke (a 3px-stroked circle in
+     public/website/status-icon.svg), not sampled off a render, so it is the
+     true value. It marks the "In build" notes the product pages carry —
+     the honest-state principle, drawn. */
+  --wb-amber: #f0b45a;
 
   /*  DERIVED, NOT FROM THE DESIGN. The file specifies no hover state for the
       primary button. This is --wb-green at ~92% lightness of itself, staying
