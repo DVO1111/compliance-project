@@ -14,6 +14,10 @@
 /* Design tokens transcribed from Figma — see src/styles/tokens.css */
 @import './styles/tokens.css';
 
+/* Marketing-website tokens, from the "Website — UI" canvas. Deliberately a
+   separate palette from the app's: see the header of that file. */
+@import './styles/website.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

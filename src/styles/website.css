@@ -1,0 +1,78 @@
+/**
+ * Design tokens — Criateur marketing website
+ *
+ * Transcribed from the Figma "Criateur Compliance — Product Design" file,
+ * "Website — UI" canvas (node 570:342):
+ * https://www.figma.com/design/wSj81KWfoy7rS8u9CDcqtY/?node-id=570-342
+ *
+ * SEPARATE FROM src/styles/tokens.css ON PURPOSE. That file is the app's
+ * palette, drawn from the Compliance style guide. This is the public website,
+ * which is a different surface with a different ground (navy chrome over
+ * white), and the two are not interchangeable. Keeping them apart means a
+ * change to one cannot silently restyle the other.
+ *
+ * ALSO SEPARATE FROM THE `--lp-*` SET declared inline in
+ * src/pages/landing/shell.tsx. Those belong to the five-page site this one
+ * replaces; they are still live until that site is retired, and nothing here
+ * should be wired into them.
+ *
+ * The file has no Figma variables behind it — get_variable_defs returns {} for
+ * this canvas, so every value below was read off the design itself: the header
+ * and footer through the Figma MCP design context, and the dropdown panel by
+ * sampling the rendered PNG pixel by pixel. Each is noted with where it came
+ * from, because "someone eyeballed it" and "this is the measured value" age
+ * very differently.
+ *
+ * Tailwind exposes these as the `wb-*` colour group (see tailwind.config.js),
+ * so markup says `bg-wb-navy`, not `bg-[#0d1933]`.
+ *
+ * ONE CAVEAT ON THAT: Tailwind's slash-opacity syntax cannot apply an alpha to
+ * a var() colour, so `bg-wb-navy/20` silently produces nothing. Where the
+ * design uses a translucent colour it is declared here as its own token
+ * (--wb-rule-on-navy), already carrying its alpha.
+ */
+
+:root {
+  /* ── Grounds ────────────────────────────────────────────────────────────
+     The site is white; the chrome and the hero are navy. Measured from the
+     header fill (#0D1933) and the dropdown panel (#FFFFFF). */
+  --wb-navy: #0d1933;
+  --wb-white: #ffffff;
+
+  /* Raised navy — the open menu trigger's pill. Sampled at the pill, not
+     guessed from an opacity over the header. */
+  --wb-navy-raised: #1b284a;
+
+  /* Warm off-white. The hover state of a dropdown item, and the colour the
+     logo wordmark is drawn in. Note it is NOT the page white: the hover card
+     is cream against a white panel, which is how it reads as raised without
+     a border or a shadow. */
+  --wb-cream: #fbf9f5;
+
+  /* ── Ink ────────────────────────────────────────────────────────────── */
+  --wb-ink: #0d1933; /* headings and item titles on white — the navy again */
+  --wb-ink-muted: #6e6e73; /* dropdown item descriptions */
+
+  /* ── On navy ────────────────────────────────────────────────────────── */
+  --wb-on-navy: #ffffff; /* nav labels, footer tagline */
+  --wb-on-navy-muted: #bbc3db; /* footer links, "Lagos, Nigeria", chevrons */
+  --wb-rule-on-navy: rgba(187, 195, 219, 0.25); /* footer divider rules */
+
+  /* ── Green ──────────────────────────────────────────────────────────── */
+  --wb-green: #3e7a41; /* Request a Demo button; the mono eyebrow on white */
+  --wb-mint: #8fd196; /* the open menu trigger's label, on navy */
+
+  /*  DERIVED, NOT FROM THE DESIGN. The file specifies no hover state for the
+      primary button. This is --wb-green at ~92% lightness of itself, staying
+      on hue 123° with the rest of the brand. Replace it the moment the design
+      says otherwise rather than treating it as settled. */
+  --wb-green-hover: #356a38;
+
+  /* ── Metrics ────────────────────────────────────────────────────────────
+     The desktop frame is 1440 wide with 120px side padding, so the content
+     column is 1200. Below that the padding has to collapse or the page
+     scrolls sideways, which the layout handles; this records the design's
+     intent, not a hard floor. */
+  --wb-gutter: 120px;
+  --wb-content-max: 1200px;
+}
