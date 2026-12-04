@@ -45,7 +45,7 @@ export function Band({
   } as const;
   return (
     <section className={`${grounds[tone]} ${className}`}>
-      <div className="mx-auto w-full max-w-[1200px] px-5 lg:px-0">{children}</div>
+      <div className="mx-auto w-full max-w-[1200px] px-5 lg:px-10 xl:px-0">{children}</div>
     </section>
   );
 }

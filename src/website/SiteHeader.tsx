@@ -99,13 +99,13 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenId(null);
       }}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center gap-7 px-5 py-3.5 lg:px-[120px]">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-7 px-5 py-3.5 lg:px-10 xl:px-[120px]">
         <SiteLink href={ROUTES.home} onNavigate={navigate} aria-label="Criateur — home" className="shrink-0">
           <img src={LOGO} alt="Criateur" width={100.8} height={45.645} className="block" />
         </SiteLink>
 
         {/* desktop nav */}
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center gap-0.5 pl-2.5 lg:flex">
+        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center gap-0.5 pl-2.5 xl:flex">
           {NAV_GROUPS.map((g) => {
             const open = openId === g.id;
             const panelId = `${panelIdBase}-${g.id}`;
@@ -137,7 +137,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
           })}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-7 lg:flex">
+        <div className="ml-auto hidden items-center gap-7 xl:flex">
           <SiteLink
             href={ROUTES.signIn}
             onNavigate={navigate}
@@ -161,7 +161,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
           aria-controls={`${panelIdBase}-mobile`}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMobileOpen((v) => !v)}
-          className="ml-auto grid h-11 w-11 place-items-center rounded-lg text-wb-on-navy hover:bg-wb-navy-raised lg:hidden"
+          className="ml-auto grid h-11 w-11 place-items-center rounded-lg text-wb-on-navy hover:bg-wb-navy-raised xl:hidden"
         >
           <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
             {mobileOpen ? (
@@ -185,9 +185,9 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
           <div
             key={g.id}
             id={panelId}
-            className="absolute inset-x-0 top-full hidden border-b border-black/5 bg-wb-white shadow-[0_18px_40px_rgba(13,25,51,0.12)] lg:block"
+            className="absolute inset-x-0 top-full hidden border-b border-black/5 bg-wb-white shadow-[0_18px_40px_rgba(13,25,51,0.12)] xl:block"
           >
-            <div className="mx-auto flex max-w-[1440px] gap-10 px-[120px] py-11">
+            <div className="mx-auto flex max-w-[1440px] gap-10 px-10 py-11 xl:px-[120px]">
               <div className="w-[280px] shrink-0">
                 <p className="font-mono text-xs font-medium tracking-[0.72px] text-wb-green">{g.eyebrow}</p>
                 <h2 className="mt-3 font-display text-[28px] leading-tight text-wb-ink">{g.heading}</h2>
@@ -221,7 +221,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
       })}
 
       {/* mobile accordion */}
-      <div id={`${panelIdBase}-mobile`} hidden={!mobileOpen} className="border-t border-wb-rule lg:hidden">
+      <div id={`${panelIdBase}-mobile`} hidden={!mobileOpen} className="border-t border-wb-rule xl:hidden">
         <nav aria-label="Main" className="max-h-[calc(100vh-72px)] overflow-y-auto px-5 py-4">
           {NAV_GROUPS.map((g) => {
             const expanded = mobileGroup === g.id;

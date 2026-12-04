@@ -27,7 +27,7 @@ export interface SiteFooterProps {
 export default function SiteFooter({ onNavigate }: SiteFooterProps) {
   return (
     <footer className="bg-wb-navy font-body">
-      <div className="mx-auto max-w-[1440px] px-5 pb-7 pt-16 lg:px-[120px]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-7 pt-16 lg:px-10 xl:px-[120px]">
         {/* identity band */}
         <div className="flex flex-wrap items-center gap-8 border-b border-wb-rule pb-8">
           <img src={LOGO} alt="Criateur" width={100.8} height={45.645} className="block shrink-0" />
@@ -36,7 +36,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         {/* the six groups */}
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:flex xl:justify-between xl:gap-6">
           {NAV_GROUPS.map((g) => (
             <nav key={g.id} aria-labelledby={`footcol-${g.id}`} className="min-w-0">
               <h2
