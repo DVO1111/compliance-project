@@ -56,11 +56,23 @@ BEGIN
   PERFORM pg_temp.ar_ok('A3','there is no write policy; writes go through the RPCs',
     v_write = 0, v_write || ' write policies');
 
+  --  PUBLIC is the aclitem with an EMPTY grantee, so it renders as "=X/owner".
+  --  Matching '%=X/%' against the whole list is wrong and was: every grant
+  --  contains "=X/" ("authenticated=X/postgres"), so the assertion failed on
+  --  a correctly-revoked function. Test the entries one at a time and look
+  --  for one that STARTS with '='.
   SELECT array_to_string(p.proacl,' | ') INTO v_acl
     FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
    WHERE n.nspname='public' AND p.proname='request_approval';
+
   PERFORM pg_temp.ar_ok('A4','request_approval is not executable by PUBLIC',
-    v_acl IS NOT NULL AND v_acl NOT LIKE '%=X/%', coalesce(v_acl,'<null>'));
+    v_acl IS NOT NULL
+    AND NOT EXISTS (
+      SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace,
+           unnest(p.proacl) AS a
+       WHERE n.nspname='public' AND p.proname='request_approval'
+         AND a::text LIKE '=%'),
+    coalesce(v_acl,'<null>'));
 END $a$;
 
 -- ── B. asking ───────────────────────────────────────────────────────────────
