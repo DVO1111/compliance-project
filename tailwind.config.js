@@ -74,6 +74,8 @@ export default {
           ink: 'var(--wb-ink)',
           'ink-muted': 'var(--wb-ink-muted)',
           body: 'var(--wb-body)',
+          'green-tint': 'var(--wb-green-tint)',
+          sand: 'var(--wb-sand)',
           amber: 'var(--wb-amber)',
           'on-navy': 'var(--wb-on-navy)',
           'on-navy-muted': 'var(--wb-on-navy-muted)',

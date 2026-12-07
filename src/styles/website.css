@@ -69,6 +69,13 @@
                           type ends with — see ClosingBand */
   --wb-mint: #8fd196; /* the open menu trigger's label, on navy */
 
+  /* Two tinted card grounds, both measured off the home page's "problem"
+     band: the affirmative column (what your teams already do) and the one
+     beside it (where the evidence actually lives). They are a pair and are
+     only ever used as one. */
+  --wb-green-tint: #e6f0e6;
+  --wb-sand: #f4f1eb;
+
   /* The status dot. Read from the icon's own stroke (a 3px-stroked circle in
      public/website/status-icon.svg), not sampled off a render, so it is the
      true value. It marks the "In build" notes the product pages carry —

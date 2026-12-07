@@ -22,6 +22,7 @@ import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import ProductPage, { type ProductPageContent } from './templates/ProductPage';
 import batchRecords from './content/products/batch-records';
+import HomePage from './pages/HomePage';
 import type { NavigateHandler } from './SiteLink';
 import { Band } from './sections';
 
@@ -66,11 +67,14 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
   //  Trailing slashes are the same page, and "" is the home path.
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
   const product = PRODUCT_PAGES.find((p) => p.path === clean);
+  const isHome = clean === '/' || clean === '';
 
   return (
     <div className="bg-wb-white font-body text-wb-ink">
       <SiteHeader currentPath={clean} onNavigate={onNavigate} />
-      {product ? (
+      {isHome ? (
+        <HomePage onNavigate={onNavigate} />
+      ) : product ? (
         <ProductPage content={product} onNavigate={onNavigate} />
       ) : (
         <NotBuiltYet path={clean} />
