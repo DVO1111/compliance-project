@@ -83,6 +83,13 @@ export default {
           green: 'var(--wb-green)',
           'green-hover': 'var(--wb-green-hover)',
           mint: 'var(--wb-mint)',
+          stop: 'var(--wb-stop)',
+          'stop-ring': 'var(--wb-stop-ring)',
+          'amber-ring': 'var(--wb-amber-ring)',
+          'block-tint': 'var(--wb-block-tint)',
+          'block-ink': 'var(--wb-block-ink)',
+          'warn-tint': 'var(--wb-warn-tint)',
+          'warn-ink': 'var(--wb-warn-ink)',
         },
         // Legacy palette from the starter template, being migrated out one tab
         // at a time. The Dashboard no longer uses any of it.

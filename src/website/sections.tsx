@@ -23,7 +23,7 @@
  * #FBF9F5, closing #3E7A41.
  */
 
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import SiteLink, { type NavigateHandler } from './SiteLink';
 import { ROUTES, type WebsiteLink } from './nav';
 
@@ -182,15 +182,29 @@ export function PageHero({
  * industry pages call it "What you answer to". Same shape, different label,
  * so it takes both as data.
  */
-export function StatementBand({
-  label,
-  headingLines,
-  body,
-}: {
-  label: string;
-  headingLines: string[];
-  body: string;
-}) {
+/**
+ * One line of a statement band, at one of the band's two type sizes.
+ *
+ * AN ORDERED LIST RATHER THAN `headingLines` + `body`, because the design does
+ * not put the heading first on every page. Reading all ten product frames, the
+ * band takes four different shapes:
+ *
+ *   heading then body   P01, P03      the assertion, then the elaboration
+ *   body then heading   P02, P04, P10 the set-up, then the punchline
+ *   heading only        P05, P06, P09 a two-part statement, both at full size
+ *   body only           P07           two quiet lines, no large type at all
+ *
+ * Collapsing those into "heading(s) followed by body" would silently reorder
+ * five of the nine pages that have this band and flatten P07 entirely. The
+ * sizes are measured: a heading line is 34px tall in the frame, a body line
+ * 29px, and every block sits 12px below the one before it, on every page.
+ */
+export interface StatementLine {
+  text: string;
+  size: 'heading' | 'body';
+}
+
+export function StatementBand({ label, lines }: { label: string; lines: StatementLine[] }) {
   return (
     <Band tone="white" className="py-20">
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-16">
@@ -199,22 +213,108 @@ export function StatementBand({
             the frame rather than chosen: the label column and the gap are the
             only thing establishing this page's left axis. */}
         <h2 className="w-full shrink-0 text-lg font-semibold text-wb-ink lg:w-[315px]">{label}</h2>
-        <div className="min-w-0 flex-1">
-          {headingLines.map((line) => (
-            <p key={line} className="mb-3 text-xl font-semibold leading-snug text-wb-ink last:mb-5">
-              {line}
-            </p>
-          ))}
-          <p className="max-w-[62ch] leading-relaxed text-wb-body">{body}</p>
+        {/*  gap-3 is the frame's uniform 12px between blocks, whichever size
+            they are — it does not change with the mix. */}
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          {lines.map((line) =>
+            line.size === 'heading' ? (
+              <p key={line.text} className="text-xl font-semibold leading-snug text-wb-ink">
+                {line.text}
+              </p>
+            ) : (
+              <p key={line.text} className="max-w-[62ch] leading-relaxed text-wb-body">
+                {line.text}
+              </p>
+            ),
+          )}
         </div>
       </div>
     </Band>
   );
 }
 
+/**
+ * A labelled list inside a How-it-works row.
+ *
+ * WB-P05 is the only product frame that needs this, and it needs it badly: the
+ * "Conditions evaluated at the point of decision" row carries two named lists,
+ * "Blocks by default" (seven conditions) and "Warnings by default" (three).
+ * Flattening those into prose would lose the one thing the band is for — that
+ * a customer can see which conditions stop a release and which merely warn,
+ * and that the two sets are different lengths.
+ *
+ * THEY ARE NOT PART OF THE ROW'S TEXT COLUMN. The design breaks them out as a
+ * pair of tinted cards across the full content width, below the row they
+ * belong to. An earlier version of this file rendered them as indented lists
+ * inside the description column; that read as an afterthought, which is the
+ * opposite of the emphasis the design gives them.
+ *
+ * Measured off the frame: cards 590 wide with a 20px gap in a 1200 column,
+ * 24px padding, 12px radius, rows 34px apart, an 18px marker.
+ */
+export interface HowItWorksList {
+  label: string;
+  /**
+   * 'stop' is the red card whose markers are filled ✕ badges; 'warn' is the
+   * amber card whose markers are hollow rings. The design uses no other pair.
+   */
+  tone?: 'stop' | 'warn';
+  items: string[];
+}
+
+function ConditionCards({ lists }: { lists: HowItWorksList[] }) {
+  return (
+    //  40px above, matching the frame's gap between the row's rule and the
+    //  cards. The cards sit between that rule and the next row's border-t.
+    <div className="grid gap-5 pb-10 pt-10 md:grid-cols-2">
+      {lists.map((list) => {
+        const stop = list.tone === 'stop';
+        return (
+          <div
+            key={list.label}
+            className={`rounded-xl p-6 ${stop ? 'bg-wb-block-tint' : 'bg-wb-warn-tint'}`}
+          >
+            <h3
+              className={`text-[17px] font-semibold leading-snug ${
+                stop ? 'text-wb-block-ink' : 'text-wb-warn-ink'
+              }`}
+            >
+              {list.label}
+            </h3>
+            <ul className="mt-3 flex flex-col gap-3">
+              {list.items.map((item) => (
+                <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-wb-ink">
+                  {/*  The marker is decorative: the card's own heading already
+                      says whether these block or warn, so announcing "times"
+                      before each of seven items would only add noise. */}
+                  {stop ? (
+                    <span
+                      aria-hidden="true"
+                      className="mt-px flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] bg-wb-block-ink text-[10px] font-bold leading-none text-white"
+                    >
+                      ✕
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="mt-px h-[18px] w-[18px] shrink-0 rounded-full border-2 border-wb-warn-ink"
+                    />
+                  )}
+                  <span className="min-w-0">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export interface HowItWorksRow {
   title: string;
   paras: string[];
+  lists?: HowItWorksList[];
 }
 
 /**
@@ -230,19 +330,28 @@ export function HowItWorksBand({ heading, rows }: { heading: string; rows: HowIt
       <h2 className="font-display text-[clamp(28px,3.4vw,36px)] font-semibold leading-tight text-wb-ink">{heading}</h2>
       <dl className="mt-10">
         {rows.map((r) => (
-          <div
-            key={r.title}
-            className="flex flex-col gap-3 border-t border-black/10 py-6 last:border-b lg:flex-row lg:gap-16"
-          >
-            <dt className="w-full shrink-0 text-[15px] font-semibold text-wb-ink lg:w-[367px]">{r.title}</dt>
-            <dd className="m-0 min-w-0 flex-1 space-y-3">
-              {r.paras.map((p) => (
-                <p key={p} className="max-w-[70ch] text-[15px] leading-relaxed text-wb-body">
-                  {p}
-                </p>
-              ))}
-            </dd>
-          </div>
+          //  A fragment, not a wrapper: the cards are a sibling of the row at
+          //  full content width, so nesting them in the row's flex container
+          //  would trap them in the description column.
+          <Fragment key={r.title}>
+            <div
+              className={`flex flex-col gap-3 border-t border-black/10 py-6 lg:flex-row lg:gap-16 ${
+                r.lists ? 'border-b' : 'last:border-b'
+              }`}
+            >
+              <dt className="w-full shrink-0 text-[15px] font-semibold text-wb-ink lg:w-[367px]">
+                {r.title}
+              </dt>
+              <dd className="m-0 min-w-0 flex-1 space-y-3">
+                {r.paras.map((p) => (
+                  <p key={p} className="max-w-[70ch] text-[15px] leading-relaxed text-wb-body">
+                    {p}
+                  </p>
+                ))}
+              </dd>
+            </div>
+            {r.lists && <ConditionCards lists={r.lists} />}
+          </Fragment>
         ))}
       </dl>
     </Band>
@@ -251,20 +360,34 @@ export function HowItWorksBand({ heading, rows }: { heading: string; rows: HowIt
 
 export interface RelatedContent {
   connectsTo: WebsiteLink[];
-  /** What the customer sets up themselves. */
+  /** What the customer sets up themselves. Present on all ten product pages. */
   configure: string;
-  /** What this release deliberately does NOT do. */
-  notYet: string;
+  /**
+   * What this release deliberately does NOT do.
+   *
+   * OPTIONAL, AND THAT IS THE DESIGN'S CHOICE, NOT A SHORTCUT. Five of the ten
+   * product frames carry this column (P01, P03, P04, P08, P09) and five do not
+   * (P02, P05, P06, P07, P10). An earlier version of this file asserted every
+   * page had one; that was generalised from P01 before the other nine frames
+   * were read. Where a page does carry one, it keeps the same type size as the
+   * other two columns — see the band below.
+   */
+  notYet?: string;
 }
 
 /**
  * "Connects to / What you configure / Not yet".
  *
- * THE THIRD COLUMN IS THE POINT. A marketing page that names what the product
- * does not do, in the same type size as what it does, is unusual and is the
- * company's stated principle in practice. It is not an optional field and it
- * is not small print: do not drop it, shrink it, or move it below the fold
- * because a page feels negative.
+ * THE THIRD COLUMN IS THE POINT, WHERE A PAGE HAS ONE. A marketing page that
+ * names what the product does not do, in the same type size as what it does,
+ * is unusual and is the company's stated principle in practice. Half the
+ * product frames carry it (see RelatedContent.notYet). On those pages do not
+ * drop it, shrink it, or move it below the fold because the page feels
+ * negative — it is set at the same 13px as the other two columns deliberately.
+ *
+ * The grid stays three columns when the third is absent, so "Connects to" and
+ * "What you configure" keep the x positions measured off the design instead of
+ * widening to fill the row.
  */
 export function RelatedBand({
   content,
@@ -296,10 +419,12 @@ export function RelatedBand({
           <h2 className="text-[15px] font-semibold text-wb-ink">What you configure</h2>
           <p className="mt-4 text-[13px] leading-relaxed text-wb-body">{content.configure}</p>
         </div>
-        <div className="min-w-0">
-          <h2 className="text-[15px] font-semibold text-wb-ink">Not yet</h2>
-          <p className="mt-4 text-[13px] leading-relaxed text-wb-body">{content.notYet}</p>
-        </div>
+        {content.notYet && (
+          <div className="min-w-0">
+            <h2 className="text-[15px] font-semibold text-wb-ink">Not yet</h2>
+            <p className="mt-4 text-[13px] leading-relaxed text-wb-body">{content.notYet}</p>
+          </div>
+        )}
       </div>
     </Band>
   );

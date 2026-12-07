@@ -22,15 +22,38 @@ import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import ProductPage, { type ProductPageContent } from './templates/ProductPage';
 import batchRecords from './content/products/batch-records';
+import masterFormula from './content/products/master-formula';
+import materialsAndLots from './content/products/materials-and-lots';
+import deviationsAndCapa from './content/products/deviations-and-capa';
+import batchRelease from './content/products/batch-release';
+import certificateOfAnalysis from './content/products/certificate-of-analysis';
+import documentsAndTraining from './content/products/documents-and-training';
+import regulatorySubmissions from './content/products/regulatory-submissions';
+import licencesAndRegistrations from './content/products/licences-and-registrations';
+import facilityMonitoring from './content/products/facility-monitoring';
 import HomePage from './pages/HomePage';
 import type { NavigateHandler } from './SiteLink';
 import { Band } from './sections';
 
 /**
- * Product pages that exist. One of ten so far; the rest are content files
- * away, since they share ProductPage.
+ * All ten product pages, in the order the Products menu lists them.
+ *
+ * They share ProductPage, so each is a content file rather than a layout. The
+ * order here is the nav's order on purpose: when the eleventh product page is
+ * added, the two lists should still read the same way side by side.
  */
-const PRODUCT_PAGES: ProductPageContent[] = [batchRecords];
+const PRODUCT_PAGES: ProductPageContent[] = [
+  batchRecords,
+  masterFormula,
+  materialsAndLots,
+  deviationsAndCapa,
+  batchRelease,
+  certificateOfAnalysis,
+  documentsAndTraining,
+  regulatorySubmissions,
+  licencesAndRegistrations,
+  facilityMonitoring,
+];
 
 export interface WebsiteAppProps {
   /** The current path, e.g. "/products/batch-records". */
@@ -41,10 +64,9 @@ export interface WebsiteAppProps {
 /**
  * Shown for a URL the design defines but that has not been built.
  *
- * It says so plainly rather than rendering a 404 or an empty shell. Fifty-nine
- * of the sixty pages are in this state right now, and a site that pretends a
- * page is missing when it simply has not been written yet gives whoever is
- * reviewing the build the wrong picture.
+ * It says so plainly rather than rendering a 404 or an empty shell. A site
+ * that pretends a page is missing when it simply has not been written yet
+ * gives whoever is reviewing the build the wrong picture.
  */
 function NotBuiltYet({ path }: { path: string }) {
   return (

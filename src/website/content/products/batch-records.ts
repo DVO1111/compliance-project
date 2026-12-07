@@ -43,12 +43,16 @@ const batchRecords: ProductPageContent = {
 
   problem: {
     label: 'The problem',
-    headingLines: [
-      'Production does not happen in one step.',
-      'Neither should the record.',
+    //  Heading, heading, body — P01 is one of the two frames that lead with
+    //  the assertion. See StatementLine for the four shapes this band takes.
+    lines: [
+      { text: 'Production does not happen in one step.', size: 'heading' },
+      { text: 'Neither should the record.', size: 'heading' },
+      {
+        text: 'When a batch record is filled in from notes at the end of a shift, it records what people remember. An inspector reads it as what happened.',
+        size: 'body',
+      },
     ],
-    body:
-      'When a batch record is filled in from notes at the end of a shift, it records what people remember. An inspector reads it as what happened.',
   },
 
   howItWorks: {

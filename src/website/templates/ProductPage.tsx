@@ -23,13 +23,20 @@ import {
   type HeroContent,
   type HowItWorksRow,
   type RelatedContent,
+  type StatementLine,
 } from '../sections';
 
 export interface ProductPageContent {
   /** Path from WB-SEO, e.g. "/products/batch-records". */
   path: string;
   hero: HeroContent;
-  problem: { label: string; headingLines: string[]; body: string };
+  /**
+   * OPTIONAL BECAUSE WB-P08 HAS NO PROBLEM BAND. Nine of the ten product
+   * frames open with one; Regulatory Submissions goes straight from the hero
+   * to How it works. Checked frame by frame rather than assumed from P01,
+   * which is how the earlier claim that every page carries one arose.
+   */
+  problem?: { label: string; lines: StatementLine[] };
   howItWorks: { heading: string; rows: HowItWorksRow[] };
   related: RelatedContent;
 }
@@ -44,11 +51,9 @@ export default function ProductPage({
   return (
     <main>
       <PageHero content={content.hero} onNavigate={onNavigate} />
-      <StatementBand
-        label={content.problem.label}
-        headingLines={content.problem.headingLines}
-        body={content.problem.body}
-      />
+      {content.problem && (
+        <StatementBand label={content.problem.label} lines={content.problem.lines} />
+      )}
       <HowItWorksBand heading={content.howItWorks.heading} rows={content.howItWorks.rows} />
       <RelatedBand content={content.related} onNavigate={onNavigate} />
       <ClosingBand onNavigate={onNavigate} />

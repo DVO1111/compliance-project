@@ -88,6 +88,34 @@
       says otherwise rather than treating it as settled. */
   --wb-green-hover: #356a38;
 
+  /* ── Stop ────────────────────────────────────────────────────────────────
+     The refusal colour: the step where the chain blocks on the home page, and
+     the ✕ against each condition that blocks a release on WB-P05. Measured off
+     the home page's chain band.
+
+     A TOKEN RATHER THAN A LITERAL because three bands across two page types
+     already use it and fifty-odd pages are still to come. The `-ring` pairs
+     are the same hue at 45% alpha, carried as their own tokens because
+     Tailwind's slash-opacity cannot resolve an alpha against a var(). */
+  --wb-stop: #e8705f;
+  --wb-stop-ring: rgba(232, 112, 95, 0.45);
+  --wb-amber-ring: rgba(240, 180, 90, 0.45);
+
+  /* ── Condition cards ─────────────────────────────────────────────────────
+     WB-P05 sets the release conditions as a pair of tinted cards: what blocks
+     a release, and what merely warns. Both tints and both inks were sampled
+     off a native-resolution render of the frame, not estimated.
+
+     DELIBERATELY NOT --wb-stop AND --wb-amber. Those are the chain's step
+     colours on a navy-to-white page and they are lighter; these are ink on a
+     pale tint and have to carry text contrast. #c62f1e on #fcebe8 and #a86400
+     on #fdf3e0 both clear 4.5:1. Swapping in the chain colours would look
+     close and fail. */
+  --wb-block-tint: #fcebe8;
+  --wb-block-ink: #c62f1e;
+  --wb-warn-tint: #fdf3e0;
+  --wb-warn-ink: #a86400;
+
   /* ── Metrics ────────────────────────────────────────────────────────────
      The desktop frame is 1440 wide with 120px side padding, so the content
      column is 1200. Below that the padding has to collapse or the page

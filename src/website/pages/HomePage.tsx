@@ -237,9 +237,9 @@ export default function HomePage({ onNavigate }: { onNavigate?: NavigateHandler 
           {CHAIN.map((s) => {
             const tone =
               s.tone === 'warn'
-                ? { num: 'text-wb-amber', ring: 'border-[rgba(240,180,90,0.45)]' }
+                ? { num: 'text-wb-amber', ring: 'border-wb-amber-ring' }
                 : s.tone === 'stop'
-                  ? { num: 'text-[#E8705F]', ring: 'border-[rgba(232,112,95,0.45)]' }
+                  ? { num: 'text-wb-stop', ring: 'border-wb-stop-ring' }
                   : { num: 'text-wb-mint', ring: 'border-white/10' };
             return (
               <li key={s.n} className={`rounded-xl border bg-wb-navy-raised p-5 ${tone.ring}`}>
