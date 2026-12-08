@@ -111,6 +111,18 @@
      pale tint and have to carry text contrast. #c62f1e on #fcebe8 and #a86400
      on #fdf3e0 both clear 4.5:1. Swapping in the chain colours would look
      close and fail. */
+  /* The outline of a link chip — the pill-shaped "Powered by" links on the
+     Solutions pages. Sampled off the frame. Note the product pages' Related
+     band uses PLAIN links, not chips, despite its layers being named "Link
+     chip": checked against a render before building either. */
+  --wb-chip-border: #cbccd3;
+
+  /* The dashed outline of the "what we are still building" callout on the
+     industry pages. Sampled from the stroke itself; a 1px dashed line is
+     antialiased, so this is the darkest pixel along it and may be a shade
+     darker than the designer's value. */
+  --wb-dash-border: #808084;
+
   --wb-block-tint: #fcebe8;
   --wb-block-ink: #c62f1e;
   --wb-warn-tint: #fdf3e0;

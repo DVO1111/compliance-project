@@ -38,6 +38,10 @@ import LinksIndexPage, { type LinksIndexContent } from './templates/LinksIndexPa
 import PlatformPage, { type PlatformPageContent } from './templates/PlatformPage';
 import { LINKS_INDEX_PAGES } from './content/indexes';
 import { PLATFORM_PAGES } from './content/platform';
+import SolutionPage, { type SolutionPageContent } from './templates/SolutionPage';
+import { SOLUTION_PAGES } from './content/solutions';
+import IndustryPage, { type IndustryPageContent } from './templates/IndustryPage';
+import { INDUSTRY_PAGES } from './content/industries';
 import type { NavigateHandler } from './SiteLink';
 import { Band } from './sections';
 
@@ -46,6 +50,12 @@ const INDEX_PAGES: LinksIndexContent[] = LINKS_INDEX_PAGES;
 
 /** The nine Platform pages. See PlatformPage. */
 const PLATFORM: PlatformPageContent[] = PLATFORM_PAGES;
+
+/** The eight Solutions pages. See SolutionPage. */
+const SOLUTIONS: SolutionPageContent[] = SOLUTION_PAGES;
+
+/** The six industry pages. See IndustryPage. */
+const INDUSTRIES: IndustryPageContent[] = INDUSTRY_PAGES;
 
 /**
  * All ten product pages, in the order the Products menu lists them.
@@ -103,6 +113,8 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
   const product = PRODUCT_PAGES.find((p) => p.path === clean);
   const index = INDEX_PAGES.find((p) => p.path === clean);
   const platform = PLATFORM.find((p) => p.path === clean);
+  const solution = SOLUTIONS.find((p) => p.path === clean);
+  const industry = INDUSTRIES.find((p) => p.path === clean);
   const isHome = clean === '/' || clean === '';
 
   return (
@@ -120,6 +132,10 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
         <ProductPage content={product} onNavigate={onNavigate} />
       ) : platform ? (
         <PlatformPage content={platform} onNavigate={onNavigate} />
+      ) : solution ? (
+        <SolutionPage content={solution} onNavigate={onNavigate} />
+      ) : industry ? (
+        <IndustryPage content={industry} onNavigate={onNavigate} />
       ) : (
         <NotBuiltYet path={clean} />
       )}

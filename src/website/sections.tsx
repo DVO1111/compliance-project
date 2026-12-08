@@ -248,6 +248,189 @@ export function StatementBand({ label, lines }: { label: string; lines: Statemen
 }
 
 /**
+ * The "what we are still building" callout — the industry pages' last band.
+ *
+ * A DASHED OUTLINE, NOT A FILLED CARD, and the distinction is the design
+ * making a point: every other card on the site is solid because it describes
+ * something that exists. This one is drawn as an outline because its contents
+ * do not exist yet. Keep it dashed.
+ *
+ * Measured off WB-I01: full content width, 27px padding, a mono eyebrow over
+ * one line of body text.
+ */
+export function StillBuildingBand({ label, body }: { label: string; body: string }) {
+  return (
+    <Band tone="white" className="py-12">
+      <div className="rounded-lg border border-dashed border-wb-dash-border p-7">
+        <p className="font-mono text-xs tracking-[0.6px] text-wb-ink-muted">{label}</p>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-wb-body">{body}</p>
+      </div>
+    </Band>
+  );
+}
+
+/**
+ * A checklist in the right-hand column — the Solutions pages' "How it works".
+ *
+ * NOT HowItWorksBand. That band pairs a bold term with its explanation; this
+ * one has no terms at all, only points, each marked with a green tick. The
+ * Solutions pages describe a sequence rather than a set of named features,
+ * which is why the design drops the term column here and keeps the label one.
+ *
+ * Measured off WB-S01: label column 320, content from x=380 (so the same
+ * left axis StatementBand establishes), a 20px tick, text at 34px from the
+ * tick's left edge, and a hairline between points.
+ */
+export function ChecklistBand({ label, points }: { label: string; points: string[] }) {
+  return (
+    <Band tone="cream" className="py-16">
+      <div className="flex flex-col gap-8 lg:flex-row lg:gap-16">
+        <h2 className="w-full shrink-0 text-lg font-semibold text-wb-ink lg:w-[315px]">{label}</h2>
+        <ul className="min-w-0 flex-1">
+          {points.map((p, i) => (
+            <li
+              key={p}
+              className={`flex gap-3.5 py-3.5 ${i > 0 ? 'border-t border-black/10' : 'pt-0'}`}
+            >
+              {/*  Decorative: every point in the list carries one, so reading
+                  "tick" before each adds nothing. */}
+              <span
+                aria-hidden="true"
+                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-wb-green text-[11px] font-bold leading-none text-white"
+              >
+                ✓
+              </span>
+              <span className="min-w-0 text-[15px] leading-relaxed text-wb-body">{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Band>
+  );
+}
+
+/**
+ * "The situation" beside "What changes" — the Solutions pages' opening band.
+ *
+ * Two cards: the situation on sand with a green eyebrow, what changes on navy
+ * with a mint one. Every colour is an existing token; nothing new was needed,
+ * which is a good sign the palette was read correctly the first time.
+ *
+ * THE PAIRING IS THE ARGUMENT. Each Solutions page opens by setting today
+ * against afterwards, and the two cards are the same width and sit on one
+ * row so neither reads as a footnote to the other. They stack on a phone,
+ * situation first, which keeps the before/after order.
+ *
+ * Measured: 590 wide each in a 1200 column with a 20px gap, 36px padding.
+ */
+export function SituationBand({
+  situation,
+  changes,
+}: {
+  situation: { label: string; lines: string[] };
+  changes: { label: string; lines: string[] };
+}) {
+  const card = (
+    c: { label: string; lines: string[] },
+    tone: 'sand' | 'navy',
+  ) => (
+    <div
+      className={`rounded-2xl p-9 ${
+        tone === 'sand' ? 'bg-wb-sand' : 'bg-wb-navy'
+      }`}
+    >
+      <p
+        className={`font-mono text-xs tracking-[0.6px] ${
+          tone === 'sand' ? 'text-wb-green' : 'text-wb-mint'
+        }`}
+      >
+        {c.label}
+      </p>
+      <ul className="mt-5 flex flex-col gap-3.5">
+        {c.lines.map((line) => (
+          <li
+            key={line}
+            className={`text-[18px] font-semibold leading-[1.45] ${
+              tone === 'sand' ? 'text-wb-ink' : 'text-white'
+            }`}
+          >
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  return (
+    <Band tone="white" className="py-16">
+      {/*  items-stretch so the shorter card still matches its neighbour's
+          height, as the frame has them. */}
+      <div className="grid items-stretch gap-5 md:grid-cols-2">
+        {card(situation, 'sand')}
+        {card(changes, 'navy')}
+      </div>
+    </Band>
+  );
+}
+
+/**
+ * "Powered by" — a label, a row of pill-shaped links, and a status line.
+ *
+ * NOT the same as the product pages' Related band, which sets its links as
+ * plain stacked text. These really are chips: a thin outline, fully rounded,
+ * laid out in a row that wraps. Confirmed against a render of both bands
+ * rather than inferred from the layer names, which call them "Link chip" in
+ * both places.
+ */
+export function PoweredByBand({
+  label,
+  links,
+  status,
+  onNavigate,
+}: {
+  label: string;
+  links: WebsiteLink[];
+  /**
+   * The note under the chips. Two forms in the design: a plain sentence
+   * saying what of this is built (WB-S01), or a mono `[ NOT YET ]` eyebrow
+   * over the sentence (WB-S03, WB-S04). The eyebrow form is the honest-state
+   * principle again and reads as a heading, so it is not folded into the
+   * sentence.
+   */
+  status?: { label?: string; text: string };
+  onNavigate?: NavigateHandler;
+}) {
+  return (
+    <Band tone="white" className="py-12">
+      <h2 className="text-[15px] font-semibold text-wb-ink">{label}</h2>
+      <ul className="mt-4 flex flex-wrap gap-2.5">
+        {links.map((l) => (
+          <li key={l.href}>
+            <SiteLink
+              href={l.href}
+              onNavigate={onNavigate}
+              className="inline-block rounded-full border border-wb-chip-border px-[15px] py-2.5 text-[13px] font-semibold text-wb-ink hover:border-wb-green hover:text-wb-green"
+            >
+              {l.label} <span aria-hidden="true">→</span>
+            </SiteLink>
+          </li>
+        ))}
+      </ul>
+      {status && (
+        <div className="mt-4">
+          {status.label && (
+            <p className="font-mono text-[11px] tracking-[0.6px] text-wb-green">{status.label}</p>
+          )}
+          <p className={`text-[13px] text-wb-ink-muted ${status.label ? 'mt-1.5' : ''}`}>
+            {status.text}
+          </p>
+        </div>
+      )}
+    </Band>
+  );
+}
+
+/**
  * A short note: a small label with its text beneath, across the full width.
  *
  * DISTINCT FROM StatementBand, which sets its label in a 320px column with

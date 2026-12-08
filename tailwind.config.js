@@ -86,6 +86,8 @@ export default {
           stop: 'var(--wb-stop)',
           'stop-ring': 'var(--wb-stop-ring)',
           'amber-ring': 'var(--wb-amber-ring)',
+          'chip-border': 'var(--wb-chip-border)',
+          'dash-border': 'var(--wb-dash-border)',
           'block-tint': 'var(--wb-block-tint)',
           'block-ink': 'var(--wb-block-ink)',
           'warn-tint': 'var(--wb-warn-tint)',
