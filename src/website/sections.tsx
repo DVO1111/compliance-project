@@ -84,9 +84,19 @@ export interface HeroContent {
   breadcrumb: WebsiteLink[];
   /** The page's single H1. WB-SEO assigns exactly one per page. */
   title: string;
-  standfirst: string;
+  /** Optional: the Company index (WB-C00) has a title and no standfirst. */
+  standfirst?: string;
   status?: StatusNote;
   visual?: { src: string; alt: string };
+  /**
+   * Whether the hero carries the Request a Demo button. True everywhere the
+   * design puts one, which is most pages — but NOT the Resources or Company
+   * indexes (WB-R00, WB-C00), whose heroes are shorter for exactly that
+   * reason. Both pages still end with the closing band's button, so the call
+   * to action is not lost; it is just not repeated at the top of a page whose
+   * job is to point somewhere else.
+   */
+  demo?: boolean;
 }
 
 /**
@@ -105,7 +115,7 @@ export function PageHero({
   content: HeroContent;
   onNavigate?: NavigateHandler;
 }) {
-  const { breadcrumb, title, standfirst, status, visual } = content;
+  const { breadcrumb, title, standfirst, status, visual, demo = true } = content;
   return (
     <Band tone="navy" className="pt-14">
       <div className="flex flex-col items-center gap-16 lg:flex-row">
@@ -146,7 +156,11 @@ export function PageHero({
             {title}
           </h1>
 
-          <p className="text-[clamp(17px,2vw,20px)] leading-[1.5] text-wb-on-navy-muted">{standfirst}</p>
+          {standfirst && (
+            <p className="text-[clamp(17px,2vw,20px)] leading-[1.5] text-wb-on-navy-muted">
+              {standfirst}
+            </p>
+          )}
 
           {status && (
             <div className="flex w-full items-start gap-3">
@@ -158,7 +172,7 @@ export function PageHero({
             </div>
           )}
 
-          <DemoButton onNavigate={onNavigate} />
+          {demo && <DemoButton onNavigate={onNavigate} />}
         </div>
 
         {visual && (
@@ -229,6 +243,88 @@ export function StatementBand({ label, lines }: { label: string; lines: Statemen
           )}
         </div>
       </div>
+    </Band>
+  );
+}
+
+/**
+ * A short note: a small label with its text beneath, across the full width.
+ *
+ * DISTINCT FROM StatementBand, which sets its label in a 320px column with
+ * the prose beside it at 34px. This one stacks a 28px label over 26px text
+ * running the full 1200 — a quieter, smaller block. The design uses it for
+ * exactly the places a page qualifies itself: "What we do not claim" on
+ * Security and Tenant Isolation, and "Not yet" on Lot Genealogy.
+ *
+ * That it is smaller than the claims above it is the design's judgement and
+ * not ours to correct; it is still full width and in the reading flow, not
+ * tucked into a margin.
+ */
+export function NoteBand({ label, body }: { label: string; body: string }) {
+  return (
+    <Band tone="white" className="py-12">
+      <h2 className="text-[15px] font-semibold text-wb-ink">{label}</h2>
+      <p className="mt-2 max-w-[90ch] text-[15px] leading-relaxed text-wb-body">{body}</p>
+    </Band>
+  );
+}
+
+/**
+ * "Used by" — a label over a list of links, full width.
+ *
+ * The Platform pages' equivalent of the product pages' Related band, and
+ * deliberately not the same component: this is one column of links with no
+ * "What you configure" or "Not yet" beside it.
+ */
+export function UsedByBand({
+  label,
+  links,
+  onNavigate,
+}: {
+  label: string;
+  links: WebsiteLink[];
+  onNavigate?: NavigateHandler;
+}) {
+  return (
+    <Band tone="white" className="py-12">
+      <h2 className="text-[15px] font-semibold text-wb-ink">{label}</h2>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {links.map((l) => (
+          <li key={l.href}>
+            <SiteLink
+              href={l.href}
+              onNavigate={onNavigate}
+              className="relative inline-block text-[13px] font-semibold text-wb-ink after:absolute after:inset-x-0 after:-inset-y-[9px] after:content-[''] hover:text-wb-green"
+            >
+              {l.label} <span aria-hidden="true">→</span>
+            </SiteLink>
+          </li>
+        ))}
+      </ul>
+    </Band>
+  );
+}
+
+/**
+ * A band of full-width assertions — WB-P00 and WB-L00.
+ *
+ * NOT StatementBand. That band has a label in a 315px column with the prose
+ * set beside it; these lines start at the content edge and run the full 1200,
+ * with no label at all. Same type size, different band, and the difference is
+ * what makes them read as a list of claims rather than an explained point.
+ *
+ * Measured: each line 34px tall, 46px apart, so 12px between them.
+ */
+export function AssertionsBand({ lines }: { lines: string[] }) {
+  return (
+    <Band tone="white" className="py-20">
+      <ul className="flex flex-col gap-3">
+        {lines.map((line) => (
+          <li key={line} className="text-xl font-semibold leading-snug text-wb-ink">
+            {line}
+          </li>
+        ))}
+      </ul>
     </Band>
   );
 }

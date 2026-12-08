@@ -32,8 +32,20 @@ import regulatorySubmissions from './content/products/regulatory-submissions';
 import licencesAndRegistrations from './content/products/licences-and-registrations';
 import facilityMonitoring from './content/products/facility-monitoring';
 import HomePage from './pages/HomePage';
+import ProductsIndexPage from './pages/ProductsIndexPage';
+import PlatformIndexPage from './pages/PlatformIndexPage';
+import LinksIndexPage, { type LinksIndexContent } from './templates/LinksIndexPage';
+import PlatformPage, { type PlatformPageContent } from './templates/PlatformPage';
+import { LINKS_INDEX_PAGES } from './content/indexes';
+import { PLATFORM_PAGES } from './content/platform';
 import type { NavigateHandler } from './SiteLink';
 import { Band } from './sections';
+
+/** The four section indexes that share one shape. See LinksIndexPage. */
+const INDEX_PAGES: LinksIndexContent[] = LINKS_INDEX_PAGES;
+
+/** The nine Platform pages. See PlatformPage. */
+const PLATFORM: PlatformPageContent[] = PLATFORM_PAGES;
 
 /**
  * All ten product pages, in the order the Products menu lists them.
@@ -89,6 +101,8 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
   //  Trailing slashes are the same page, and "" is the home path.
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
   const product = PRODUCT_PAGES.find((p) => p.path === clean);
+  const index = INDEX_PAGES.find((p) => p.path === clean);
+  const platform = PLATFORM.find((p) => p.path === clean);
   const isHome = clean === '/' || clean === '';
 
   return (
@@ -96,8 +110,16 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
       <SiteHeader currentPath={clean} onNavigate={onNavigate} />
       {isHome ? (
         <HomePage onNavigate={onNavigate} />
+      ) : clean === '/products' ? (
+        <ProductsIndexPage onNavigate={onNavigate} />
+      ) : clean === '/platform' ? (
+        <PlatformIndexPage onNavigate={onNavigate} />
+      ) : index ? (
+        <LinksIndexPage content={index} onNavigate={onNavigate} />
       ) : product ? (
         <ProductPage content={product} onNavigate={onNavigate} />
+      ) : platform ? (
+        <PlatformPage content={platform} onNavigate={onNavigate} />
       ) : (
         <NotBuiltYet path={clean} />
       )}
