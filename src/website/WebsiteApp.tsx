@@ -47,9 +47,9 @@ import { RESOURCE_PAGES } from './content/resources';
 import CompanyPage, { type CompanyPageContent } from './templates/CompanyPage';
 import { COMPANY_PAGES } from './content/company';
 import SignInPage from './pages/SignInPage';
-import RequestADemoPage from './pages/RequestADemoPage';
+import RequestADemoPage, { type DemoRequest } from './pages/RequestADemoPage';
 import { ROUTES } from './nav';
-import type { NavigateHandler } from './SiteLink';
+import SiteLink, { type NavigateHandler } from './SiteLink';
 import { Band } from './sections';
 
 /** The four section indexes that share one shape. See LinksIndexPage. */
@@ -90,37 +90,95 @@ const PRODUCT_PAGES: ProductPageContent[] = [
   facilityMonitoring,
 ];
 
+/**
+ * Every address this site answers on.
+ *
+ * EXPORTED SO THE APP CAN ASK. App.tsx decides what a visitor sees from the
+ * address, and it needs to know which addresses belong to the website rather
+ * than to the product. Deriving the set from the content files means a new
+ * page becomes reachable by adding its content and nothing else — there is no
+ * second list to keep in step, which is exactly how the old marketing pages
+ * and the sign-out destination drifted apart before.
+ *
+ * `/sign-in` is deliberately NOT here. The design gives the website that
+ * address, but the product already owns authentication, and this site must
+ * not become a second way in. App routes it to the real sign-in screen.
+ */
+export const WEBSITE_PATHS: ReadonlySet<string> = new Set<string>([
+  '/',
+  '/products',
+  '/platform',
+  ROUTES.requestDemo,
+  ...PRODUCT_PAGES.map((p) => p.path),
+  ...INDEX_PAGES.map((p) => p.path),
+  ...PLATFORM.map((p) => p.path),
+  ...SOLUTIONS.map((p) => p.path),
+  ...INDUSTRIES.map((p) => p.path),
+  ...RESOURCES.map((p) => p.path),
+  ...COMPANY.map((p) => p.path),
+]);
+
+/** Whether the website answers on this path. Pass an `appPath()` result. */
+export function isWebsitePath(path: string): boolean {
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  return WEBSITE_PATHS.has(clean === '' ? '/' : clean);
+}
+
 export interface WebsiteAppProps {
   /** The current path, e.g. "/products/batch-records". */
   path: string;
   onNavigate?: NavigateHandler;
+  /**
+   * Delivers a demo request. Supplied by the app, which has a database to
+   * put it in; absent in the standalone preview, where the form says so
+   * rather than pretending.
+   */
+  onRequestDemo?: (request: DemoRequest) => Promise<void>;
 }
 
 /**
- * Shown for a URL the design defines but that has not been built.
+ * Shown for an address this site does not have.
  *
- * It says so plainly rather than rendering a 404 or an empty shell. A site
- * that pretends a page is missing when it simply has not been written yet
- * gives whoever is reviewing the build the wrong picture.
+ * THIS USED TO SAY "not built yet", which was true while the site was being
+ * built and is now false. Every page the design defines exists, so an
+ * unmatched address is a wrong address — a typo, or a link to something that
+ * never existed — and telling that visitor the page is coming soon would be
+ * a plain untruth. It says what happened and offers the way back instead.
  */
-function NotBuiltYet({ path }: { path: string }) {
+function NotFound({ path, onNavigate }: { path: string; onNavigate?: NavigateHandler }) {
   return (
     <main>
       <Band tone="navy" className="py-20">
-        <p className="font-mono text-xs tracking-[0.6px] text-wb-on-navy-muted">NOT BUILT YET</p>
+        <p className="font-mono text-xs tracking-[0.6px] text-wb-on-navy-muted">PAGE NOT FOUND</p>
         <h1 className="mt-4 font-display text-[clamp(28px,3.6vw,40px)] font-semibold leading-tight text-white">
-          This page is in the design, not yet in the build.
+          There is no page at this address.
         </h1>
         <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-wb-on-navy-muted">
-          <code className="text-white">{path}</code> is one of the sixty pages specified in the website design.
-          The shared chrome and the product template are built; the remaining pages follow.
+          <code className="text-white">{path}</code> does not match anything on this site. It may
+          have been mistyped, or linked from somewhere out of date.
         </p>
+        <div className="mt-8 flex flex-wrap gap-5">
+          <SiteLink
+            href={ROUTES.home}
+            onNavigate={onNavigate}
+            className="text-[15px] font-semibold text-wb-mint hover:text-white"
+          >
+            Go to the home page <span aria-hidden="true">→</span>
+          </SiteLink>
+          <SiteLink
+            href="/products"
+            onNavigate={onNavigate}
+            className="text-[15px] font-semibold text-wb-mint hover:text-white"
+          >
+            See the products <span aria-hidden="true">→</span>
+          </SiteLink>
+        </div>
       </Band>
     </main>
   );
 }
 
-export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
+export default function WebsiteApp({ path, onNavigate, onRequestDemo }: WebsiteAppProps) {
   //  Trailing slashes are the same page, and "" is the home path.
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
   const product = PRODUCT_PAGES.find((p) => p.path === clean);
@@ -142,7 +200,7 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
       ) : clean === ROUTES.signIn ? (
         <SignInPage onNavigate={onNavigate} />
       ) : clean === ROUTES.requestDemo ? (
-        <RequestADemoPage onNavigate={onNavigate} />
+        <RequestADemoPage onNavigate={onNavigate} onSubmit={onRequestDemo} />
       ) : clean === '/platform' ? (
         <PlatformIndexPage onNavigate={onNavigate} />
       ) : index ? (
@@ -160,7 +218,7 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
       ) : company ? (
         <CompanyPage content={company} onNavigate={onNavigate} />
       ) : (
-        <NotBuiltYet path={clean} />
+        <NotFound path={clean} onNavigate={onNavigate} />
       )}
       <SiteFooter onNavigate={onNavigate} />
     </div>

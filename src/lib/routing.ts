@@ -59,7 +59,16 @@ export function appPath(pathname?: string): string {
  * page, with nothing logged and nothing to suggest the way back in was
  * a URL they had to know to type.
  */
-export const SIGN_IN_PATHS = ['/portal', '/login'] as const;
+/*  '/sign-in' is here because the WEBSITE links to it.
+ *
+ *  The website design gives sign-in that address and the header points at
+ *  it on all 58 pages. The product's own sign-in has always been /login.
+ *  Rather than have the website render a second sign-in form — a second way
+ *  into the product, with its own idea of what authentication means — the
+ *  address is claimed by the product and answered by the real screen.
+ *  src/website/WebsiteApp.tsx keeps '/sign-in' out of WEBSITE_PATHS for the
+ *  same reason. */
+export const SIGN_IN_PATHS = ['/portal', '/login', '/sign-in'] as const;
 
 /** Where signing out leaves you. It must be one of SIGN_IN_PATHS, which
  *  is asserted in the routing tests rather than left to a reviewer. */
