@@ -42,6 +42,13 @@ import SolutionPage, { type SolutionPageContent } from './templates/SolutionPage
 import { SOLUTION_PAGES } from './content/solutions';
 import IndustryPage, { type IndustryPageContent } from './templates/IndustryPage';
 import { INDUSTRY_PAGES } from './content/industries';
+import ResourcePage, { type ResourcePageContent } from './templates/ResourcePage';
+import { RESOURCE_PAGES } from './content/resources';
+import CompanyPage, { type CompanyPageContent } from './templates/CompanyPage';
+import { COMPANY_PAGES } from './content/company';
+import SignInPage from './pages/SignInPage';
+import RequestADemoPage from './pages/RequestADemoPage';
+import { ROUTES } from './nav';
 import type { NavigateHandler } from './SiteLink';
 import { Band } from './sections';
 
@@ -56,6 +63,12 @@ const SOLUTIONS: SolutionPageContent[] = SOLUTION_PAGES;
 
 /** The six industry pages. See IndustryPage. */
 const INDUSTRIES: IndustryPageContent[] = INDUSTRY_PAGES;
+
+/** The eight Resources pages. See ResourcePage. */
+const RESOURCES: ResourcePageContent[] = RESOURCE_PAGES;
+
+/** The eight Company pages. See CompanyPage. */
+const COMPANY: CompanyPageContent[] = COMPANY_PAGES;
 
 /**
  * All ten product pages, in the order the Products menu lists them.
@@ -115,6 +128,8 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
   const platform = PLATFORM.find((p) => p.path === clean);
   const solution = SOLUTIONS.find((p) => p.path === clean);
   const industry = INDUSTRIES.find((p) => p.path === clean);
+  const resource = RESOURCES.find((p) => p.path === clean);
+  const company = COMPANY.find((p) => p.path === clean);
   const isHome = clean === '/' || clean === '';
 
   return (
@@ -124,6 +139,10 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
         <HomePage onNavigate={onNavigate} />
       ) : clean === '/products' ? (
         <ProductsIndexPage onNavigate={onNavigate} />
+      ) : clean === ROUTES.signIn ? (
+        <SignInPage onNavigate={onNavigate} />
+      ) : clean === ROUTES.requestDemo ? (
+        <RequestADemoPage onNavigate={onNavigate} />
       ) : clean === '/platform' ? (
         <PlatformIndexPage onNavigate={onNavigate} />
       ) : index ? (
@@ -136,6 +155,10 @@ export default function WebsiteApp({ path, onNavigate }: WebsiteAppProps) {
         <SolutionPage content={solution} onNavigate={onNavigate} />
       ) : industry ? (
         <IndustryPage content={industry} onNavigate={onNavigate} />
+      ) : resource ? (
+        <ResourcePage content={resource} onNavigate={onNavigate} />
+      ) : company ? (
+        <CompanyPage content={company} onNavigate={onNavigate} />
       ) : (
         <NotBuiltYet path={clean} />
       )}

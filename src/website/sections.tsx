@@ -431,6 +431,183 @@ export function PoweredByBand({
 }
 
 /**
+ * Prose across the full content width, with no label column.
+ *
+ * The Resources pages open with a paragraph or two that belong to no band:
+ * "We are writing our first pieces.", "We have not run any yet." Those lines
+ * are the page being honest about having no content yet, so they are set as
+ * running prose rather than dressed up as a statement with a label.
+ */
+export function ProseBand({ lines, tone = 'white' }: { lines: StatementLine[]; tone?: 'white' | 'cream' }) {
+  return (
+    <Band tone={tone} className="py-12">
+      <div className="flex flex-col gap-3">
+        {lines.map((l) =>
+          l.size === 'heading' ? (
+            <p key={l.text} className="text-xl font-semibold leading-snug text-wb-ink">
+              {l.text}
+            </p>
+          ) : (
+            <p key={l.text} className="max-w-[80ch] text-[15px] leading-relaxed text-wb-body">
+              {l.text}
+            </p>
+          ),
+        )}
+      </div>
+    </Band>
+  );
+}
+
+/**
+ * A list of forthcoming material: a title, sometimes a description.
+ *
+ * NOT LINKS, AND THAT IS DELIBERATE. The frames draw an arrow after each
+ * item, but WB-SEO defines 58 URLs for this site and not one of them is an
+ * individual post, guide, explainer, checklist or help-centre section. The
+ * destinations do not exist, and the pages say so themselves ("We are writing
+ * our first pieces."). An arrow on a row that goes nowhere is a worse lie
+ * than a row with no arrow, so these render as plain rows until the content
+ * and its URLs exist.
+ */
+export function ResourceListBand({
+  heading,
+  note,
+  items,
+}: {
+  heading: string;
+  /** The line the design sets above some of these lists. */
+  note?: string;
+  items: { title: string; description?: string }[];
+}) {
+  return (
+    <Band tone="cream" className="py-16">
+      <h2 className="font-display text-[clamp(24px,3vw,30px)] font-semibold leading-tight text-wb-ink">
+        {heading}
+      </h2>
+      {note && <p className="mt-4 max-w-[80ch] text-[15px] leading-relaxed text-wb-body">{note}</p>}
+      <ul className="mt-8 flex flex-col">
+        {items.map((i) => (
+          <li
+            key={i.title}
+            className="flex flex-col gap-1.5 border-t border-black/10 py-5 last:border-b md:flex-row md:items-baseline md:gap-10"
+          >
+            <span className="w-full shrink-0 text-[15px] font-semibold text-wb-ink md:w-[480px]">
+              {i.title}
+            </span>
+            {i.description && (
+              <span className="min-w-0 flex-1 text-[15px] leading-relaxed text-wb-body">
+                {i.description}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Band>
+  );
+}
+
+/** What a part of the product is: the three states WB-R06 uses. */
+export type BuildStatus = 'Built' | 'In build' | 'Planned';
+
+/**
+ * The product-status table — WB-R06.
+ *
+ * The page that makes the site's honest-state principle into a page of its
+ * own: every part of the product with where it stands. Rows are 50px with the
+ * badge right-aligned, as the frame sets them.
+ *
+ * THE BADGE COLOURS ARE ASSIGNED, NOT MEASURED. The Figma rate limit was
+ * reached before this frame could be rendered and sampled, so each state
+ * takes an existing measured pair from the palette: Built the affirmative
+ * green tint, In build the caution pair used for release warnings, Planned a
+ * neutral sand. They should be checked against the frame when the design is
+ * next open.
+ */
+export function StatusTableBand({
+  note,
+  rows,
+  footnotes,
+}: {
+  note?: string;
+  rows: { name: string; status: BuildStatus }[];
+  footnotes?: string[];
+}) {
+  const badge: Record<BuildStatus, string> = {
+    Built: 'bg-wb-green-tint text-wb-green',
+    'In build': 'bg-wb-warn-tint text-wb-warn-ink',
+    Planned: 'bg-wb-sand text-wb-ink-muted',
+  };
+  return (
+    <Band tone="white" className="py-12">
+      {note && <p className="max-w-[80ch] text-[15px] leading-relaxed text-wb-body">{note}</p>}
+      <ul className="mt-8 flex flex-col">
+        {rows.map((r) => (
+          <li
+            key={r.name}
+            className="flex items-center justify-between gap-6 border-t border-black/10 py-3.5 last:border-b"
+          >
+            <span className="min-w-0 text-[15px] text-wb-ink">{r.name}</span>
+            <span
+              className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${badge[r.status]}`}
+            >
+              {r.status}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {footnotes?.map((f) => (
+        <p key={f} className="mt-4 text-[13px] text-wb-ink-muted">
+          {f}
+        </p>
+      ))}
+    </Band>
+  );
+}
+
+/**
+ * A numbered sequence — WB-C04's "How it starts".
+ *
+ * The pilot page is the only place the design numbers its steps, and the
+ * numbers carry meaning there: they are the order a pilot actually runs in,
+ * from a twenty-minute conversation to adoption. An unnumbered list would
+ * read as a menu of options rather than a sequence.
+ */
+export function StepsBand({
+  heading,
+  steps,
+}: {
+  heading: string;
+  steps: { title: string; body: string }[];
+}) {
+  return (
+    <Band tone="cream" className="py-16">
+      <h2 className="font-display text-[clamp(24px,3vw,30px)] font-semibold leading-tight text-wb-ink">
+        {heading}
+      </h2>
+      <ol className="mt-8 flex flex-col">
+        {steps.map((s, i) => (
+          <li key={s.title} className="flex gap-5 border-t border-black/10 py-5 last:border-b">
+            {/*  The number is real content, so it is in the markup rather
+                than a CSS counter — it survives being read aloud. */}
+            <span className="shrink-0 font-mono text-[13px] font-medium text-wb-green">
+              {i + 1}
+            </span>
+            <div className="min-w-0 flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-10">
+              <span className="w-full shrink-0 text-[15px] font-semibold text-wb-ink md:w-[320px]">
+                {s.title}
+              </span>
+              <span className="min-w-0 flex-1 text-[15px] leading-relaxed text-wb-body">
+                {s.body}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Band>
+  );
+}
+
+/**
  * A short note: a small label with its text beneath, across the full width.
  *
  * DISTINCT FROM StatementBand, which sets its label in a 320px column with
@@ -603,11 +780,24 @@ export interface HowItWorksRow {
  * which is what a definition list is for, and it survives being read aloud in
  * a way that two unrelated columns do not.
  */
-export function HowItWorksBand({ heading, rows }: { heading: string; rows: HowItWorksRow[] }) {
+export function HowItWorksBand({
+  heading,
+  rows,
+  tone = 'cream',
+}: {
+  /** Optional: the glossary is the same definition list with no heading. */
+  heading?: string;
+  rows: HowItWorksRow[];
+  tone?: 'cream' | 'white';
+}) {
   return (
-    <Band tone="cream" className="py-20">
-      <h2 className="font-display text-[clamp(28px,3.4vw,36px)] font-semibold leading-tight text-wb-ink">{heading}</h2>
-      <dl className="mt-10">
+    <Band tone={tone} className="py-20">
+      {heading && (
+        <h2 className="font-display text-[clamp(28px,3.4vw,36px)] font-semibold leading-tight text-wb-ink">
+          {heading}
+        </h2>
+      )}
+      <dl className={heading ? 'mt-10' : ''}>
         {rows.map((r) => (
           //  A fragment, not a wrapper: the cards are a sibling of the row at
           //  full content width, so nesting them in the row's flex container
