@@ -26,9 +26,12 @@ export default function PlatformIndexPage({ onNavigate }: { onNavigate?: Navigat
           title: 'The engine underneath is the point.',
           standfirst: 'Anyone can build a form. The difficulty is making the rules hold.',
           visual: {
-            src: '/website/home-hero.svg',
+            src: '/website/heroes/platform-hero.webp',
             alt:
-              'The Criateur compliance overview: batches in progress, open deviations, licences expiring and inspection readiness, with a signed approval and a passed line clearance.',
+              'The Criateur dashboard: batches in progress, open deviations, licences expiring ' +
+              'and inspection readiness above a list of batches and their states, with a ' +
+              'right-first-time trend and notices that a line clearance passed with two ' +
+              'signatures and an approval was signed.',
           },
         }}
         onNavigate={onNavigate}

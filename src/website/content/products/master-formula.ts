@@ -17,7 +17,7 @@ const masterFormula: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-master-formula-hero.png',
+      src: '/website/heroes/products-master-formula-hero.webp',
       alt:
         'A master formula for paracetamol tablets in draft, showing its eight-stage sequence ' +
         'and the machine settings and parameters attached to the compression stage, with a ' +

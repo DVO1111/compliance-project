@@ -17,7 +17,7 @@ const deviationsAndCapa: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-deviations-and-capa-hero.png',
+      src: '/website/heroes/products-deviations-and-capa-hero.webp',
       alt:
         'A batch record with release blocked by one open deviation — a weight check out of ' +
         'specification on press RP-01 — shown beside the signed stages and the deviation that ' +

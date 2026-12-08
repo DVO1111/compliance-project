@@ -16,7 +16,7 @@ const certificateOfAnalysis: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-certificate-of-analysis-hero.png',
+      src: '/website/heroes/products-certificate-of-analysis-hero.webp',
       alt:
         'A certificate of analysis for a paracetamol batch, with the manufacturer, registration ' +
         'and batch details above a table of test results against their acceptance criteria, ' +

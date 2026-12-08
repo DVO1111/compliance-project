@@ -23,7 +23,7 @@ const batchRelease: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-batch-release-hero.png',
+      src: '/website/heroes/products-batch-release-hero.webp',
       alt:
         'A batch release decision screen listing what blocks release: an open deviation with ' +
         'product quality impact and an unsigned stage, with the QA release signature panel ' +

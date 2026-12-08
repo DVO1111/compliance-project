@@ -19,7 +19,7 @@ const documentsAndTraining: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-documents-and-training-hero.png',
+      src: '/website/heroes/products-documents-and-training-hero.webp',
       alt:
         'A personal training page: three documents to acknowledge, one overdue, and three steps ' +
         'the user cannot sign until they do, each naming the SOP version that suspended them.',

@@ -19,7 +19,7 @@ const licencesAndRegistrations: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-licences-and-registrations-hero.png',
+      src: '/website/heroes/products-licences-and-registrations-hero.webp',
       alt:
         'A licence and permit vault listing NAFDAC, PCN and SON licences with their expiry ' +
         'dates and renewal state — one expired and blocking batches, three escalated, one ' +

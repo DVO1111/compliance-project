@@ -33,7 +33,7 @@ export const inspectionReadiness: SolutionPageContent = {
     title: 'Be ready before NAFDAC schedules the visit.',
     standfirst: 'Not the week before. All year.',
     visual: {
-      src: '/website/screens/compliance-view.svg',
+      src: '/website/heroes/solutions-inspection-readiness-hero.webp',
       alt:
         'An inspection readiness scorecard for the Ikeja plant’s NAFDAC GMP areas: documentation and training ready, calibration in progress and suppliers showing a gap, with a licence renewal timeline beneath it.',
     },
@@ -90,7 +90,7 @@ export const batchReleaseControl: SolutionPageContent = {
   path: '/solutions/batch-release-control',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-batch-release-control-hero.png',
+      src: '/website/heroes/solutions-batch-release-control-hero.webp',
       alt:
         'A batch release decision with no blocks but two warnings that each need a written ' +
         'rationale, shown beside the release signature panel and the deviations linked at that ' +
@@ -147,7 +147,7 @@ export const endToEndTraceability: SolutionPageContent = {
   path: '/solutions/end-to-end-traceability',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-end-to-end-traceability-hero.png',
+      src: '/website/heroes/solutions-end-to-end-traceability-hero.webp',
       alt:
         'A backward genealogy trace from a rejected batch, listing every material lot used with ' +
         'its supplier, quantity and state, several of them flagged.',
@@ -206,7 +206,7 @@ export const deviationToCapa: SolutionPageContent = {
   path: '/solutions/deviation-to-capa',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-deviation-to-capa-hero.png',
+      src: '/website/heroes/solutions-deviation-to-capa-hero.webp',
       alt:
         'A five whys root cause analysis on a deviation about a weight check out of ' +
         'specification, with each answer recorded and a determined root cause categorised as a ' +
@@ -265,7 +265,7 @@ export const licenceAndRegistrationTracking: SolutionPageContent = {
   path: '/solutions/licence-and-registration-tracking',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-licence-and-registration-tracking-hero.png',
+      src: '/website/heroes/solutions-licence-and-registration-tracking-hero.webp',
       alt:
         'A licences and permits register showing expiry and renewal state: one expired and ' +
         'blocking goods, three escalated, and renewal tasks counted against each.',
@@ -318,7 +318,7 @@ export const trainingCompliance: SolutionPageContent = {
   path: '/solutions/training-compliance',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-training-compliance-hero.png',
+      src: '/website/heroes/solutions-training-compliance-hero.webp',
       alt:
         'A training report by department: eleven of fourteen people fully current, three with ' +
         'signing suspended, and two whose blocking certificates have expired, each person ' +
@@ -368,7 +368,7 @@ export const contractManufacturing: SolutionPageContent = {
   path: '/solutions/contract-manufacturing',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-contract-manufacturing-hero.png',
+      src: '/website/heroes/solutions-contract-manufacturing-hero.webp',
       alt:
         'A batch records list filtered by customer, showing which batches are own products and ' +
         'which were made for named customers, with their current stage and status.',
@@ -420,7 +420,7 @@ export const calibrationAndCleaningControl: SolutionPageContent = {
   path: '/solutions/calibration-and-cleaning-control',
   hero: {
     visual: {
-      src: '/website/heroes/solutions-calibration-and-cleaning-control-hero.png',
+      src: '/website/heroes/solutions-calibration-and-cleaning-control-hero.webp',
       alt:
         'A dispensing screen refusing a signature because the balance’s calibration expired, ' +
         'showing the reading that cannot be saved and offering to switch to another balance or ' +

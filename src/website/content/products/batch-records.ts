@@ -35,7 +35,7 @@ const batchRecords: ProductPageContent = {
       detail: 'In build. Shown in the pilot from November.',
     },
     visual: {
-      src: '/website/products/batch-records-hero.png',
+      src: '/website/heroes/products-batch-records-hero.webp',
       alt:
         'A batch record open on a tablet at the wet granulation stage, with in-process readings being entered against their limits.',
     },

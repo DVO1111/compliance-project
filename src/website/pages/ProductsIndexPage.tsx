@@ -103,7 +103,7 @@ export default function ProductsIndexPage({ onNavigate }: { onNavigate?: Navigat
           title: 'Ten products. One record.',
           standfirst: 'Each one works on its own. All of them share the same chain of records.',
           visual: {
-            src: '/website/screens/dashboard.svg',
+            src: '/website/heroes/products-hero.webp',
             alt:
               'A compliance overview for the Ikeja plant: eighteen items in progress, seven deviations, three licences due and a readiness score of 94 per cent, above a list of products showing one released, one awaiting QC and one rejected.',
           },

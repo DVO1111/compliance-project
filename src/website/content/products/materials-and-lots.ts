@@ -14,7 +14,7 @@ const materialsAndLots: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-materials-and-lots-hero.png',
+      src: '/website/heroes/products-materials-and-lots-hero.webp',
       alt:
         'A materials list showing each lot with its supplier and state: three quarantined and ' +
         'blocked from dispensing, one under test, one on hold for a certificate discrepancy, ' +

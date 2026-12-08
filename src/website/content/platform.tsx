@@ -31,7 +31,7 @@ export const lifecycleEngine: PlatformPageContent = {
   path: '/platform/lifecycle-engine',
   hero: {
     visual: {
-      src: '/website/heroes/platform-lifecycle-engine-hero.png',
+      src: '/website/heroes/platform-lifecycle-engine-hero.webp',
       alt:
         'An approval rules screen: each step of the process in a row, naming who can sign it, ' +
         'whether a second person must verify, and whether a password is required.',
@@ -103,7 +103,7 @@ export const electronicSignatures: PlatformPageContent = {
   path: '/platform/electronic-signatures',
   hero: {
     visual: {
-      src: '/website/heroes/platform-electronic-signatures-hero.png',
+      src: '/website/heroes/platform-electronic-signatures-hero.webp',
       alt:
         'An electronic signature dialog for a change control, stating what is being signed, its ' +
         'version and content fingerprint, and the meaning of the signature in the signer’s own ' +
@@ -165,7 +165,7 @@ export const auditTrail: PlatformPageContent = {
     standfirst: 'Every state-changing action. In sequence. Tamper-evident.',
     status: { label: 'STATUS', detail: 'Built.' },
     visual: {
-      src: '/website/screens/audit-trail.svg',
+      src: '/website/heroes/platform-audit-trail-hero.webp',
       alt:
         'An audit trail for a paracetamol batch: the record created by a production supervisor, line clearance passed with two signatures, an approved electronic signature marked valid, and release to finished goods.',
     },
@@ -216,7 +216,7 @@ export const lotGenealogy: PlatformPageContent = {
   path: '/platform/lot-genealogy',
   hero: {
     visual: {
-      src: '/website/heroes/platform-lot-genealogy-hero.png',
+      src: '/website/heroes/platform-lot-genealogy-hero.webp',
       alt:
         'A forward genealogy trace from one material lot, listing every batch it was dispensed ' +
         'into with the quantity, date and state of each, two of them flagged as blocked.',
@@ -291,7 +291,7 @@ export const recordLocking: PlatformPageContent = {
   path: '/platform/record-locking',
   hero: {
     visual: {
-      src: '/website/heroes/platform-record-locking-hero.png',
+      src: '/website/heroes/platform-record-locking-hero.webp',
       alt:
         'A closed and locked batch record, with a notice that its stages, readings and ' +
         'signatures can no longer be changed, beside the corrections that were made while it ' +
@@ -338,7 +338,7 @@ export const rolesAndPermissions: PlatformPageContent = {
   path: '/platform/roles-and-permissions',
   hero: {
     visual: {
-      src: '/website/heroes/platform-roles-and-permissions-hero.png',
+      src: '/website/heroes/platform-roles-and-permissions-hero.webp',
       alt:
         'A roles and permissions matrix: each role in a row, each section in a column, and each ' +
         'cell set to act, view or no access, with the QA release role held by one person.',
@@ -394,7 +394,7 @@ export const configuration: PlatformPageContent = {
   path: '/platform/configuration',
   hero: {
     visual: {
-      src: '/website/heroes/platform-configuration-hero.png',
+      src: '/website/heroes/platform-configuration-hero.webp',
       alt:
         'A company settings screen part-way through setup, with sections for sites and ' +
         'departments, people and invitations, roles, approval rules, products, materials and ' +
@@ -444,7 +444,7 @@ export const evidenceExport: PlatformPageContent = {
   path: '/platform/evidence-export',
   hero: {
     visual: {
-      src: '/website/heroes/platform-evidence-export-hero.png',
+      src: '/website/heroes/platform-evidence-export-hero.webp',
       alt:
         'A sealed evidence package from a backward trace, listing each file with its hash, ' +
         'confirming all seven match the audit chain, and explaining what a mismatch would mean.',

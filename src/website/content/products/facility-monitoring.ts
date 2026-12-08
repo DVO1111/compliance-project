@@ -16,7 +16,7 @@ const facilityMonitoring: ProductPageContent = {
 
   hero: {
     visual: {
-      src: '/website/heroes/products-facility-monitoring-hero.png',
+      src: '/website/heroes/products-facility-monitoring-hero.webp',
       alt:
         'An environmental monitoring trend for a compression hall, plotting settle-plate counts ' +
         'rising week by week past the alert limit and over the action limit, with the zones ' +

@@ -30,23 +30,21 @@
 # not a placeholder for a screenshot, and is built in markup at
 # src/website/visuals/TenantIsolationVisual.tsx.
 #
-# HOW THE IMAGES CURRENTLY IN public/website/heroes/ ACTUALLY GOT THERE, which
-# was NOT this script. The Figma token never came good, so the 28 PNGs in that
-# directory were cut out of a full-page PNG export of the design that was
-# supplied separately. Every desktop frame is exactly 1440 wide, 1:1 with the
-# design, and in all 37 of them the hero occupies the identical box
-# {x: 680, y: 131, w: 640, h: 460} — 1440 minus the 120 gutter minus 640 across,
-# and the 75 header plus 56 of padding down — so the crop is exact, not judged
-# by eye.
+# THIS SCRIPT HAS NEVER SUCCESSFULLY RUN, and nothing in the site came from it.
+# No Figma token was ever available to the session. The images now in
+# public/website/heroes were made instead by crop-heroes.mjs beside this file,
+# which cuts them out of a full-page PNG export of the design and needs no API
+# access. That is the route to use unless a token turns up.
 #
-# THEY ARE 1x. The page export renders at 1x, so a 640x460 crop fills a 640 CSS
-# pixel slot with no pixels to spare and is soft on a retina screen. Running
-# this script against a working token replaces them with the 2x renders below
-# and is worth doing; the filenames and the manifest already match, so nothing
-# but the files themselves needs to change. The eight slots this script's
-# output would NOT improve are already on better sources and are deliberately
-# not in the 28: six are the kit SVGs in public/website/screens/ (vector, so
-# resolution-independent) and two are the 1400x973 batch records export.
+# IF A TOKEN DOES TURN UP, this script is still the tidier source: it asks for
+# the hero nodes themselves rather than cutting them out of a page. Two things
+# would then need changing to match what the site now expects. It writes PNG,
+# and the site is on WebP (a 1280-wide hero is ~420K as PNG against ~96K as
+# WebP, indistinguishable at 1:1), so its output would have to be encoded —
+# crop-heroes.mjs shows how, using Playwright's Chromium, since this container
+# has no working Pillow and no PNG tool. And the `visual.src` values in
+# src/website/content end in .webp, so either the encode keeps those names or
+# those references change.
 #
 # Usage:  scripts/website/export-heroes.sh [output-dir]
 set -euo pipefail

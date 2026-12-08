@@ -29,7 +29,7 @@ export const pharmaceuticals: IndustryPageContent = {
     title: 'Built around how a pharmaceutical quality operation runs.',
     standfirst: 'Including the parts that only matter when something goes wrong.',
     visual: {
-      src: '/website/products/batch-records-hero.png',
+      src: '/website/heroes/industries-pharmaceuticals-hero.webp',
       alt:
         'A batch record open on a tablet at the wet granulation stage, with in-process readings being entered against their limits.',
     },
@@ -68,7 +68,7 @@ export const herbalAndNutraceuticals: IndustryPageContent = {
   path: '/industries/herbal-and-nutraceuticals',
   hero: {
     visual: {
-      src: '/website/heroes/industries-herbal-and-nutraceuticals-hero.png',
+      src: '/website/heroes/industries-herbal-and-nutraceuticals-hero.webp',
       alt:
         'A quarantined material lot, blocked from dispensing and production until QC releases ' +
         'it, with the four things its release is waiting on listed beneath.',
@@ -108,7 +108,7 @@ export const foodAndBeverage: IndustryPageContent = {
   path: '/industries/food-and-beverage',
   hero: {
     visual: {
-      src: '/website/heroes/industries-food-and-beverage-hero.png',
+      src: '/website/heroes/industries-food-and-beverage-hero.webp',
       alt:
         'A facility logs screen for environmental monitoring, cleaning, water and pest control, ' +
         'with results outside action limits and overdue cleans flagged against each area.',
@@ -149,7 +149,7 @@ export const cosmeticsAndPersonalCare: IndustryPageContent = {
   path: '/industries/cosmetics-and-personal-care',
   hero: {
     visual: {
-      src: '/website/heroes/industries-cosmetics-and-personal-care-hero.png',
+      src: '/website/heroes/industries-cosmetics-and-personal-care-hero.webp',
       alt:
         'A product registry listing each product with its lifecycle stage, registration status ' +
         'and what it is permitted to do — marketed, registration pending, blocked or ' +
@@ -187,7 +187,7 @@ export const contractManufacturers: IndustryPageContent = {
   path: '/industries/contract-manufacturers',
   hero: {
     visual: {
-      src: '/website/heroes/industries-contract-manufacturers-hero.png',
+      src: '/website/heroes/industries-contract-manufacturers-hero.webp',
       alt:
         'A product record showing its manufacturing arrangement set to "made here for a ' +
         'customer", with the customers on record and the contract manufacturing agreement ' +
@@ -234,7 +234,7 @@ export const multiProductManufacturers: IndustryPageContent = {
   path: '/industries/multi-product-manufacturers',
   hero: {
     visual: {
-      src: '/website/heroes/industries-multi-product-manufacturers-hero.png',
+      src: '/website/heroes/industries-multi-product-manufacturers-hero.webp',
       alt:
         'A line clearance blocked after a failed changeover verification: the swab result is ' +
         'over limit, so the line cannot be signed off or dispensed into until it is re-tested.',
