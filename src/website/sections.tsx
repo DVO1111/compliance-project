@@ -89,6 +89,19 @@ export interface HeroContent {
   status?: StatusNote;
   visual?: { src: string; alt: string };
   /**
+   * A hero visual drawn in markup rather than exported as an image.
+   *
+   * Only WB-L09 needs this. Thirty-six of the thirty-seven hero visuals in
+   * the design are a placeholder rectangle standing in for an app screen, so
+   * they become images; L09's is a real diagram built from frames and text —
+   * two company cards, the second marked "Acting as the attacker" — which is
+   * better as markup than as a picture of markup: it stays legible when
+   * zoomed, reads aloud, and reflows on a phone.
+   *
+   * Rendered in place of `visual`, inside the same tablet frame.
+   */
+  visualNode?: ReactNode;
+  /**
    * Whether the hero carries the Request a Demo button. True everywhere the
    * design puts one, which is most pages — but NOT the Resources or Company
    * indexes (WB-R00, WB-C00), whose heroes are shorter for exactly that
@@ -115,7 +128,7 @@ export function PageHero({
   content: HeroContent;
   onNavigate?: NavigateHandler;
 }) {
-  const { breadcrumb, title, standfirst, status, visual, demo = true } = content;
+  const { breadcrumb, title, standfirst, status, visual, visualNode, demo = true } = content;
   return (
     <Band tone="navy" className="pt-14">
       <div className="flex flex-col items-center gap-16 lg:flex-row">
@@ -175,13 +188,18 @@ export function PageHero({
           {demo && <DemoButton onNavigate={onNavigate} />}
         </div>
 
-        {visual && (
+        {(visual || visualNode) && (
           <div className="w-full shrink-0 lg:w-[640px]">
             {/*  The design frames every hero shot in a tablet bezel: #080C16
                 with a translucent border and a 22px radius, the screen inset
-                11px at a 12px radius. */}
+                11px at a 12px radius. A drawn visual sits in the same frame,
+                so the two kinds cannot drift apart. */}
             <div className="overflow-hidden rounded-[22px] border border-[rgba(187,195,219,0.3)] bg-[#080c16] p-[11px]">
-              <img src={visual.src} alt={visual.alt} className="block w-full rounded-[12px]" />
+              {visual ? (
+                <img src={visual.src} alt={visual.alt} className="block w-full rounded-[12px]" />
+              ) : (
+                <div className="rounded-[12px]">{visualNode}</div>
+              )}
             </div>
           </div>
         )}

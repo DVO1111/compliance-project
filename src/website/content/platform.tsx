@@ -19,6 +19,7 @@
  * the other hero visuals.
  */
 
+import TenantIsolationVisual from '../visuals/TenantIsolationVisual';
 import type { PlatformPageContent } from '../templates/PlatformPage';
 
 const crumb = (label: string, href: string) => [
@@ -446,6 +447,9 @@ export const securityAndTenantIsolation: PlatformPageContent = {
     title: 'Your data is yours, and nobody else’s.',
     standfirst: 'Each company’s records are separated at the database level.',
     status: { label: 'STATUS', detail: 'Built, and tested continuously.' },
+    //  Drawn, not exported — the one hero visual in the design that is a real
+    //  diagram rather than a placeholder for an app screen.
+    visualNode: <TenantIsolationVisual />,
   },
   main: {
     heading: 'How it works',

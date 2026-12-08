@@ -1,0 +1,254 @@
+[
+ {
+  "code": "WB-P00",
+  "path": "/products",
+  "node": "595:12753",
+  "screen": "dash",
+  "file": "products"
+ },
+ {
+  "code": "WB-P01",
+  "path": "/products/batch-records",
+  "node": "594:12823",
+  "screen": "BR03",
+  "file": "products-batch-records"
+ },
+ {
+  "code": "WB-P02",
+  "path": "/products/master-formula",
+  "node": "594:12828",
+  "screen": "MF02",
+  "file": "products-master-formula"
+ },
+ {
+  "code": "WB-P03",
+  "path": "/products/materials-and-lots",
+  "node": "594:12832",
+  "screen": "MT01",
+  "file": "products-materials-and-lots"
+ },
+ {
+  "code": "WB-P04",
+  "path": "/products/deviations-and-capa",
+  "node": "594:12836",
+  "screen": "DV16",
+  "file": "products-deviations-and-capa"
+ },
+ {
+  "code": "WB-P05",
+  "path": "/products/batch-release",
+  "node": "594:12840",
+  "screen": "RL02",
+  "file": "products-batch-release"
+ },
+ {
+  "code": "WB-P06",
+  "path": "/products/certificate-of-analysis",
+  "node": "594:12844",
+  "screen": "CA06",
+  "file": "products-certificate-of-analysis"
+ },
+ {
+  "code": "WB-P07",
+  "path": "/products/documents-and-training",
+  "node": "595:12757",
+  "screen": "TN01",
+  "file": "products-documents-and-training"
+ },
+ {
+  "code": "WB-P08",
+  "path": "/products/regulatory-submissions",
+  "node": "595:12761",
+  "screen": "RA02",
+  "file": "products-regulatory-submissions"
+ },
+ {
+  "code": "WB-P09",
+  "path": "/products/licences-and-registrations",
+  "node": "595:12765",
+  "screen": "LV01",
+  "file": "products-licences-and-registrations"
+ },
+ {
+  "code": "WB-P10",
+  "path": "/products/facility-monitoring",
+  "node": "595:12769",
+  "screen": "FL06",
+  "file": "products-facility-monitoring"
+ },
+ {
+  "code": "WB-L00",
+  "path": "/platform",
+  "node": "594:12848",
+  "screen": "hero",
+  "file": "platform"
+ },
+ {
+  "code": "WB-L01",
+  "path": "/platform/lifecycle-engine",
+  "node": "594:12852",
+  "screen": "CF04",
+  "file": "platform-lifecycle-engine"
+ },
+ {
+  "code": "WB-L02",
+  "path": "/platform/electronic-signatures",
+  "node": "595:12709",
+  "screen": "SR02",
+  "file": "platform-electronic-signatures"
+ },
+ {
+  "code": "WB-L03",
+  "path": "/platform/audit-trail",
+  "node": "594:12860",
+  "screen": "audit",
+  "file": "platform-audit-trail"
+ },
+ {
+  "code": "WB-L04",
+  "path": "/platform/lot-genealogy",
+  "node": "594:12864",
+  "screen": "TR02",
+  "file": "platform-lot-genealogy"
+ },
+ {
+  "code": "WB-L05",
+  "path": "/platform/record-locking",
+  "node": "594:12868",
+  "screen": "BR07",
+  "file": "platform-record-locking"
+ },
+ {
+  "code": "WB-L06",
+  "path": "/platform/roles-and-permissions",
+  "node": "594:12872",
+  "screen": "PM03",
+  "file": "platform-roles-and-permissions"
+ },
+ {
+  "code": "WB-L07",
+  "path": "/platform/configuration",
+  "node": "594:12876",
+  "screen": "CF02",
+  "file": "platform-configuration"
+ },
+ {
+  "code": "WB-L08",
+  "path": "/platform/evidence-export",
+  "node": "594:12880",
+  "screen": "TR10",
+  "file": "platform-evidence-export"
+ },
+ {
+  "code": "WB-S00",
+  "path": "/solutions",
+  "node": "595:12773",
+  "screen": "comp",
+  "file": "solutions"
+ },
+ {
+  "code": "WB-S01",
+  "path": "/solutions/inspection-readiness",
+  "node": "595:12777",
+  "screen": "comp",
+  "file": "solutions-inspection-readiness"
+ },
+ {
+  "code": "WB-S02",
+  "path": "/solutions/batch-release-control",
+  "node": "595:12781",
+  "screen": "RL03",
+  "file": "solutions-batch-release-control"
+ },
+ {
+  "code": "WB-S03",
+  "path": "/solutions/end-to-end-traceability",
+  "node": "595:12785",
+  "screen": "TR03",
+  "file": "solutions-end-to-end-traceability"
+ },
+ {
+  "code": "WB-S04",
+  "path": "/solutions/deviation-to-capa",
+  "node": "596:12709",
+  "screen": "DV11",
+  "file": "solutions-deviation-to-capa"
+ },
+ {
+  "code": "WB-S05",
+  "path": "/solutions/licence-and-registration-tracking",
+  "node": "595:12793",
+  "screen": "RG05",
+  "file": "solutions-licence-and-registration-tracking"
+ },
+ {
+  "code": "WB-S06",
+  "path": "/solutions/training-compliance",
+  "node": "595:12797",
+  "screen": "TN12",
+  "file": "solutions-training-compliance"
+ },
+ {
+  "code": "WB-S07",
+  "path": "/solutions/contract-manufacturing",
+  "node": "595:12801",
+  "screen": "RG09",
+  "file": "solutions-contract-manufacturing"
+ },
+ {
+  "code": "WB-S08",
+  "path": "/solutions/calibration-and-cleaning-control",
+  "node": "595:12806",
+  "screen": "DS03",
+  "file": "solutions-calibration-and-cleaning-control"
+ },
+ {
+  "code": "WB-I00",
+  "path": "/industries",
+  "node": "595:12827",
+  "screen": "dash",
+  "file": "industries"
+ },
+ {
+  "code": "WB-I01",
+  "path": "/industries/pharmaceuticals",
+  "node": "595:12832",
+  "screen": "BR03",
+  "file": "industries-pharmaceuticals"
+ },
+ {
+  "code": "WB-I02",
+  "path": "/industries/herbal-and-nutraceuticals",
+  "node": "595:12837",
+  "screen": "MT03",
+  "file": "industries-herbal-and-nutraceuticals"
+ },
+ {
+  "code": "WB-I03",
+  "path": "/industries/food-and-beverage",
+  "node": "595:12841",
+  "screen": "FL01",
+  "file": "industries-food-and-beverage"
+ },
+ {
+  "code": "WB-I04",
+  "path": "/industries/cosmetics-and-personal-care",
+  "node": "595:12845",
+  "screen": "PR01",
+  "file": "industries-cosmetics-and-personal-care"
+ },
+ {
+  "code": "WB-I05",
+  "path": "/industries/contract-manufacturers",
+  "node": "595:12849",
+  "screen": "RG08",
+  "file": "industries-contract-manufacturers"
+ },
+ {
+  "code": "WB-I06",
+  "path": "/industries/multi-product-manufacturers",
+  "node": "595:12854",
+  "screen": "LC02",
+  "file": "industries-multi-product-manufacturers"
+ }
+]
