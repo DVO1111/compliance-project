@@ -12,6 +12,7 @@ import {
   appPath, appUrl, basePath, isProductPath,
   SIGN_IN_PATHS, SIGN_OUT_DESTINATION, WORKSPACE_PATH,
 } from '../lib/routing';
+import { WEBSITE_PATHS, isWebsitePath } from '../website/WebsiteApp';
 
 describe('where signing out leaves you', () => {
   //  THE INVARIANT THAT MAKES SIGNING OUT WORK. AuthContext sets the
@@ -112,5 +113,50 @@ describe('appUrl', () => {
 
   it('accepts a path with or without its leading slash', () => {
     expect(appUrl('onboarding')).toBe('/onboarding');
+  });
+});
+
+/*  THE WEBSITE AND THE PRODUCT MUST NOT CLAIM THE SAME ADDRESS.
+ *
+ *  Since the 58-page marketing site was mounted, App decides what a
+ *  visitor sees by asking isWebsitePath first and falling through to the
+ *  product. An address in both sets would be decided by the order of two
+ *  `if`s in App rather than by intent, and the failure is silent either
+ *  way round: a product address answered by the website shows a marketing
+ *  page to somebody asking for the workspace, and a website address
+ *  answered by the product shows a sign-in form where a page should be.
+ *
+ *  '/sign-in' is the case that makes this worth asserting. The design
+ *  gives the website that address and every page's header links to it,
+ *  but the product owns authentication, so it is in SIGN_IN_PATHS and
+ *  deliberately absent from WEBSITE_PATHS.
+ */
+describe('the website and the product divide the addresses between them', () => {
+  it('shares no address with the sign-in screen or the workspace', () => {
+    for (const p of SIGN_IN_PATHS) {
+      expect(isWebsitePath(p)).toBe(false);
+    }
+    expect(isWebsitePath(WORKSPACE_PATH)).toBe(false);
+  });
+
+  it('still owns the front door', () => {
+    expect(isWebsitePath('/')).toBe(true);
+    expect(isProductPath('/')).toBe(false);
+  });
+
+  it('answers the addresses its own pages link to', () => {
+    //  A sample across the families, in the form appPath returns.
+    for (const p of ['/products', '/products/batch-records', '/platform/audit-trail',
+                     '/solutions/inspection-readiness', '/industries/pharmaceuticals',
+                     '/resources/glossary', '/company/about-criateur', '/request-a-demo']) {
+      expect(isWebsitePath(p)).toBe(true);
+      expect(p).toBe(appPath(p));
+    }
+  });
+
+  it('lists every path in the form appPath returns', () => {
+    for (const p of WEBSITE_PATHS) {
+      expect(p).toBe(appPath(p));
+    }
   });
 });

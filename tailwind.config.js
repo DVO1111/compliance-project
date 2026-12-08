@@ -57,6 +57,42 @@ export default {
           800: '#00573a',
           900: '#002e1f',
         },
+        // Marketing website ("Website — UI" canvas). These point at the
+        // custom properties in src/styles/website.css, which is the source of
+        // truth — unlike the `primary` ramp above, nothing here is duplicated.
+        //
+        // That works because none of these is used with Tailwind's
+        // slash-opacity syntax: `bg-wb-navy/20` cannot resolve an alpha
+        // against a var() and would silently render nothing. The one
+        // translucent value the design uses carries its own alpha as
+        // `wb-rule`, so there is never a reason to reach for the slash here.
+        wb: {
+          navy: 'var(--wb-navy)',
+          'navy-raised': 'var(--wb-navy-raised)',
+          white: 'var(--wb-white)',
+          cream: 'var(--wb-cream)',
+          ink: 'var(--wb-ink)',
+          'ink-muted': 'var(--wb-ink-muted)',
+          body: 'var(--wb-body)',
+          'green-tint': 'var(--wb-green-tint)',
+          sand: 'var(--wb-sand)',
+          amber: 'var(--wb-amber)',
+          'on-navy': 'var(--wb-on-navy)',
+          'on-navy-muted': 'var(--wb-on-navy-muted)',
+          rule: 'var(--wb-rule-on-navy)',
+          green: 'var(--wb-green)',
+          'green-hover': 'var(--wb-green-hover)',
+          mint: 'var(--wb-mint)',
+          stop: 'var(--wb-stop)',
+          'stop-ring': 'var(--wb-stop-ring)',
+          'amber-ring': 'var(--wb-amber-ring)',
+          'chip-border': 'var(--wb-chip-border)',
+          'dash-border': 'var(--wb-dash-border)',
+          'block-tint': 'var(--wb-block-tint)',
+          'block-ink': 'var(--wb-block-ink)',
+          'warn-tint': 'var(--wb-warn-tint)',
+          'warn-ink': 'var(--wb-warn-ink)',
+        },
         // Legacy palette from the starter template, being migrated out one tab
         // at a time. The Dashboard no longer uses any of it.
         //

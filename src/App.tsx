@@ -21,12 +21,20 @@ import { supabase } from './lib/supabase';
 import OnboardingCompany from './pages/OnboardingCompany';
 import AcceptInvitePage from './components/company/AcceptInvitePage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import LandingPage from './pages/LandingPage';
-import PlatformPage from './pages/PlatformPage';
-import WhoItsForPage from './pages/WhoItsForPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import type { MarketingPage } from './pages/landing/shell';
+/*  THE MARKETING SITE IS NOW THE 58-PAGE ONE under src/website/.
+ *
+ *  It replaces the five pages that used to live under src/pages/
+ *  (LandingPage, PlatformPage, WhoItsForPage, AboutPage, ContactPage).
+ *  Those files are still in the tree and are no longer reached from here:
+ *  left in place so this cutover is one import away from being undone, and
+ *  to be removed deliberately once the new site has been live for a while.
+ *
+ *  The difference that matters to this file: the old site was five VIEW
+ *  STATES with one address between them, so App tracked which was showing.
+ *  The new one has 58 real addresses and tracks its own, so App only
+ *  decides whether the website is showing at all. */
+import MountedWebsite from './website/MountedWebsite';
+import { isWebsitePath } from './website/WebsiteApp';
 import LoginPage from './components/Auth/LoginPage';
 import ResetPasswordPage from './components/Auth/ResetPasswordPage';
 import AccessRequestsPage from './components/Auth/AccessRequestsPage';
@@ -228,7 +236,12 @@ const OrgManagementPanel        = lazyPage(() => import('./components/Enterprise
 const EnterpriseDashboardPage   = lazyPage(() => import('./components/Enterprise/EnterpriseDashboardPage'));
 const PharmaIntegrationsPage    = lazyPage(() => import('./components/PharmaIntegrations/PharmaIntegrationsPage'));
 
-type UnauthView = 'landing' | 'platform' | 'who' | 'about' | 'contact' | 'login' | 'signup';
+/*  The website is now ONE view, not five.
+ *  'platform' | 'who' | 'about' | 'contact' were the old five-page
+ *  marketing site's view states. The new site routes by address and
+ *  keeps its own place, so App only needs to know that the website is
+ *  what is showing. */
+type UnauthView = 'website' | 'login' | 'signup';
 
 /**
  * ONB-08's "Finish setting up" rows, and the page each one finishes on.
@@ -381,24 +394,42 @@ function AppContent() {
   const wantsOnboardingHub =
     onboardingPath === '/onboarding' || onboardingPath === '/design/onboarding';
 
-  /*  THE MARKETING SITE OWNS "/", SIGNED IN OR NOT.
-      criateur.com is the front door: whoever types it gets the landing
-      page. It used to depend on whether a session happened to be in the
+  /*  THE MARKETING SITE OWNS ITS ADDRESSES, SIGNED IN OR NOT.
+      criateur.com is the front door: whoever types it gets the website.
+      It used to depend on whether a session happened to be in the
       browser, so a signed-in visitor got the product — or, once the hub
       started claiming that slot, the onboarding screen under the
       marketing address. The home page of a company's website should not
       change depending on who is looking at it.
-      The product is reached by its own addresses: /login to sign in,
-      /onboarding to set up, and the workspace from there. */
-  const wantsLandingPage = onboardingPath === '/';
+      The product is reached by its own addresses: /login or /sign-in to
+      sign in, /onboarding to set up, and the workspace from there.
+
+      THIS USED TO BE `onboardingPath === '/'`, because the whole website
+      was one address. It is now 58, and the set lives with the pages
+      themselves rather than being listed again here — see WEBSITE_PATHS. */
+  const wantsWebsite = isWebsitePath(onboardingPath);
 
   //  /onboarding opens on the sign-in form for a signed-out visitor, the
   //  same as /portal does. "Take me to onboarding" and "take me to the
   //  product" are the same request when there is no session.
   const [unauthView, setUnauthView] = useState<UnauthView>(
-    wantsLogin || wantsOnboardingHub || wantsWorkspace ? 'login' : 'landing',
+    wantsLogin || wantsOnboardingHub || wantsWorkspace ? 'login' : 'website',
   );
   const [currentPage, setCurrentPage] = useRoutePersistence<PageId>('dashboard', isValidPageId);
+
+  /*  "Request access" and "Request info" used to open a marketing view
+      called 'contact'. The website has a real address for that page, so
+      these send the visitor to it. The address has to be set as well as
+      the view: the website reads the address to decide what to render, so
+      leaving the browser at /login would show it a path it does not own. */
+  const goToWebsiteContact = () => {
+    try {
+      window.history.pushState({}, '', appUrl('/company/contact'));
+    } catch {
+      /* no history */
+    }
+    setUnauthView('website');
+  };
 
   //  SIGNING OUT LANDS ON SIGN IN, not on the marketing home page.
   //
@@ -591,8 +622,8 @@ function AppContent() {
       ? <AccessRequestsPage />
       : <LoginPage
           onToggleSignup={() => setUnauthView('signup')}
-          onRequestAccess={() => setUnauthView('contact')}
-          onBackToLanding={() => setUnauthView('landing')}
+          onRequestAccess={() => goToWebsiteContact()}
+          onBackToLanding={() => setUnauthView('website')}
         />;
   }
 
@@ -602,8 +633,8 @@ function AppContent() {
         return (
           <LoginPage
             onToggleSignup={() => setUnauthView('signup')}
-            onRequestAccess={() => setUnauthView('contact')}
-            onBackToLanding={() => setUnauthView('landing')}
+            onRequestAccess={() => goToWebsiteContact()}
+            onBackToLanding={() => setUnauthView('website')}
           />
         );
       }
@@ -612,7 +643,7 @@ function AppContent() {
         return (
           <SignupPage
             onToggleLogin={() => setUnauthView('login')}
-            onBackToLanding={() => setUnauthView('landing')}
+            onBackToLanding={() => setUnauthView('website')}
           />
         );
       }
@@ -652,33 +683,38 @@ function AppContent() {
     return (
       <LoginPage
         onToggleSignup={() => setUnauthView('signup')}
-        onRequestAccess={() => setUnauthView('contact')}
+        onRequestAccess={() => goToWebsiteContact()}
         onBackToLanding={() => {
           try { window.history.replaceState({}, '', appUrl('/')); } catch { /* no history */ }
-          setUnauthView('landing');
+          setUnauthView('website');
         }}
       />
     );
   }
 
-  if (!user || wantsLandingPage) {
-    //  Leaving the sign-in screen for the marketing site has to drop the
-    //  /onboarding address with it. Otherwise the landing page renders
-    //  under a URL that promises onboarding — which is exactly the
-    //  "it just shows the landing page" confusion this route is meant to
-    //  end.
-    const backToLanding = () => {
-      if (wantsOnboardingHub) {
-        try { window.history.replaceState({}, '', appUrl('/')); } catch { /* no history */ }
+  if (!user || wantsWebsite) {
+    /*  Leaving a sign-in screen for the website has to set the address as
+        well as the view.
+        It used to do that only when the visitor had come from /onboarding,
+        because the old marketing site had a single address and rendering it
+        under /login merely looked untidy. The new site READS the address to
+        decide what to render, so leaving the browser at /login or
+        /onboarding would hand it a path it does not own and show "not built
+        yet" where the home page belongs. */
+    const backToWebsite = () => {
+      try {
+        window.history.replaceState({}, '', appUrl('/'));
+      } catch {
+        /* no history */
       }
-      setUnauthView('landing');
+      setUnauthView('website');
     };
 
     if (unauthView === 'signup') {
       return (
         <SignupPage
           onToggleLogin={() => setUnauthView('login')}
-          onBackToLanding={backToLanding}
+          onBackToLanding={backToWebsite}
         />
       );
     }
@@ -687,57 +723,27 @@ function AppContent() {
       return (
         <LoginPage
           onToggleSignup={() => setUnauthView('signup')}
-          onRequestAccess={() => setUnauthView('contact')}
-          onBackToLanding={backToLanding}
+          onRequestAccess={goToWebsiteContact}
+          onBackToLanding={backToWebsite}
         />
       );
     }
 
-    // The marketing pages address each other by name; 'home' is the landing
-    // view, every other page id is its own view.
-    const goToMarketingPage = (page: MarketingPage) =>
-      setUnauthView(page === 'home' ? 'landing' : page);
+    /*  The website, which owns the address from here.
 
-    if (unauthView === 'platform') {
-      return (
-        <PlatformPage
-          onRequestInfo={() => setUnauthView('contact')}
-          onNavigateToPage={goToMarketingPage}
-        />
-      );
-    }
-
-    if (unauthView === 'who') {
-      return (
-        <WhoItsForPage
-          onRequestInfo={() => setUnauthView('contact')}
-          onNavigateToPage={goToMarketingPage}
-        />
-      );
-    }
-
-    if (unauthView === 'about') {
-      return (
-        <AboutPage
-          onRequestInfo={() => setUnauthView('contact')}
-          onNavigateToPage={goToMarketingPage}
-        />
-      );
-    }
-
-    if (unauthView === 'contact') {
-      return (
-        <ContactPage
-          onRequestInfo={() => setUnauthView('contact')}
-          onNavigateToPage={goToMarketingPage}
-        />
-      );
-    }
-
+        `onLeave` is how its header's Sign In reaches the product: the
+        website does not own /sign-in and must not grow a sign-in form of
+        its own, so the link comes back here and opens the real one. */
     return (
-      <LandingPage
-        onRequestInfo={() => setUnauthView('contact')}
-        onNavigateToPage={goToMarketingPage}
+      <MountedWebsite
+        onLeave={(target) => {
+          try {
+            window.history.pushState({}, '', appUrl(target));
+          } catch {
+            /* no history */
+          }
+          setUnauthView('login');
+        }}
       />
     );
   }

@@ -1,0 +1,138 @@
+/**
+ * Design tokens — Criateur marketing website
+ *
+ * Transcribed from the Figma "Criateur Compliance — Product Design" file,
+ * "Website — UI" canvas (node 570:342):
+ * https://www.figma.com/design/wSj81KWfoy7rS8u9CDcqtY/?node-id=570-342
+ *
+ * SEPARATE FROM src/styles/tokens.css ON PURPOSE. That file is the app's
+ * palette, drawn from the Compliance style guide. This is the public website,
+ * which is a different surface with a different ground (navy chrome over
+ * white), and the two are not interchangeable. Keeping them apart means a
+ * change to one cannot silently restyle the other.
+ *
+ * ALSO SEPARATE FROM THE `--lp-*` SET declared inline in
+ * src/pages/landing/shell.tsx. Those belong to the five-page site this one
+ * replaces; they are still live until that site is retired, and nothing here
+ * should be wired into them.
+ *
+ * The file has no Figma variables behind it — get_variable_defs returns {} for
+ * this canvas, so every value below was read off the design itself: the header
+ * and footer through the Figma MCP design context, and the dropdown panel by
+ * sampling the rendered PNG pixel by pixel. Each is noted with where it came
+ * from, because "someone eyeballed it" and "this is the measured value" age
+ * very differently.
+ *
+ * Tailwind exposes these as the `wb-*` colour group (see tailwind.config.js),
+ * so markup says `bg-wb-navy`, not `bg-[#0d1933]`.
+ *
+ * ONE CAVEAT ON THAT: Tailwind's slash-opacity syntax cannot apply an alpha to
+ * a var() colour, so `bg-wb-navy/20` silently produces nothing. Where the
+ * design uses a translucent colour it is declared here as its own token
+ * (--wb-rule-on-navy), already carrying its alpha.
+ */
+
+:root {
+  /* ── Grounds ────────────────────────────────────────────────────────────
+     The site is white; the chrome and the hero are navy. Measured from the
+     header fill (#0D1933) and the dropdown panel (#FFFFFF). */
+  --wb-navy: #0d1933;
+  --wb-white: #ffffff;
+
+  /* Raised navy — the open menu trigger's pill. Sampled at the pill, not
+     guessed from an opacity over the header. */
+  --wb-navy-raised: #1b284a;
+
+  /* Warm off-white. The hover state of a dropdown item, and the colour the
+     logo wordmark is drawn in. Note it is NOT the page white: the hover card
+     is cream against a white panel, which is how it reads as raised without
+     a border or a shadow. */
+  --wb-cream: #fbf9f5;
+
+  /* ── Ink ────────────────────────────────────────────────────────────── */
+  --wb-ink: #0d1933; /* headings and item titles on white — the navy again */
+  --wb-ink-muted: #6e6e73; /* dropdown item descriptions */
+
+  /* ── On navy ────────────────────────────────────────────────────────── */
+  --wb-on-navy: #ffffff; /* nav labels, footer tagline */
+  --wb-on-navy-muted: #bbc3db; /* footer links, "Lagos, Nigeria", chevrons */
+  --wb-rule-on-navy: rgba(187, 195, 219, 0.25); /* footer divider rules */
+
+  /* Body copy on white. A different, darker grey from --wb-ink-muted: the
+     dropdown's one-line descriptions are #6E6E73, running body text on a
+     page is #4A4A51. Both measured; do not collapse them into one. */
+  --wb-body: #4a4a51;
+
+  /* ── Green ──────────────────────────────────────────────────────────── */
+  --wb-green: #3e7a41; /* Request a Demo button; the mono eyebrow on white;
+                          and the full-bleed closing band, which every page
+                          type ends with — see ClosingBand */
+  --wb-mint: #8fd196; /* the open menu trigger's label, on navy */
+
+  /* Two tinted card grounds, both measured off the home page's "problem"
+     band: the affirmative column (what your teams already do) and the one
+     beside it (where the evidence actually lives). They are a pair and are
+     only ever used as one. */
+  --wb-green-tint: #e6f0e6;
+  --wb-sand: #f4f1eb;
+
+  /* The status dot. Read from the icon's own stroke (a 3px-stroked circle in
+     public/website/status-icon.svg), not sampled off a render, so it is the
+     true value. It marks the "In build" notes the product pages carry —
+     the honest-state principle, drawn. */
+  --wb-amber: #f0b45a;
+
+  /*  DERIVED, NOT FROM THE DESIGN. The file specifies no hover state for the
+      primary button. This is --wb-green at ~92% lightness of itself, staying
+      on hue 123° with the rest of the brand. Replace it the moment the design
+      says otherwise rather than treating it as settled. */
+  --wb-green-hover: #356a38;
+
+  /* ── Stop ────────────────────────────────────────────────────────────────
+     The refusal colour: the step where the chain blocks on the home page, and
+     the ✕ against each condition that blocks a release on WB-P05. Measured off
+     the home page's chain band.
+
+     A TOKEN RATHER THAN A LITERAL because three bands across two page types
+     already use it and fifty-odd pages are still to come. The `-ring` pairs
+     are the same hue at 45% alpha, carried as their own tokens because
+     Tailwind's slash-opacity cannot resolve an alpha against a var(). */
+  --wb-stop: #e8705f;
+  --wb-stop-ring: rgba(232, 112, 95, 0.45);
+  --wb-amber-ring: rgba(240, 180, 90, 0.45);
+
+  /* ── Condition cards ─────────────────────────────────────────────────────
+     WB-P05 sets the release conditions as a pair of tinted cards: what blocks
+     a release, and what merely warns. Both tints and both inks were sampled
+     off a native-resolution render of the frame, not estimated.
+
+     DELIBERATELY NOT --wb-stop AND --wb-amber. Those are the chain's step
+     colours on a navy-to-white page and they are lighter; these are ink on a
+     pale tint and have to carry text contrast. #c62f1e on #fcebe8 and #a86400
+     on #fdf3e0 both clear 4.5:1. Swapping in the chain colours would look
+     close and fail. */
+  /* The outline of a link chip — the pill-shaped "Powered by" links on the
+     Solutions pages. Sampled off the frame. Note the product pages' Related
+     band uses PLAIN links, not chips, despite its layers being named "Link
+     chip": checked against a render before building either. */
+  --wb-chip-border: #cbccd3;
+
+  /* The dashed outline of the "what we are still building" callout on the
+     industry pages. Sampled from the stroke itself; a 1px dashed line is
+     antialiased, so this is the darkest pixel along it and may be a shade
+     darker than the designer's value. */
+  --wb-dash-border: #808084;
+
+  --wb-block-tint: #fcebe8;
+  --wb-block-ink: #c62f1e;
+  --wb-warn-tint: #fdf3e0;
+  --wb-warn-ink: #a86400;
+
+  /* ── Metrics ────────────────────────────────────────────────────────────
+     The desktop frame is 1440 wide with 120px side padding, so the content
+     column is 1200. Below that the padding has to collapse or the page
+     scrolls sideways, which the layout handles; this records the design's
+     intent, not a hard floor. */
+  --wb-gutter: 120px;
+  --wb-content-max: 1200px;
+}
