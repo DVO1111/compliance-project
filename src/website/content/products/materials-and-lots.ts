@@ -13,6 +13,13 @@ const materialsAndLots: ProductPageContent = {
   path: '/products/materials-and-lots',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-materials-and-lots-hero.png',
+      alt:
+        'A materials list showing each lot with its supplier and state: three quarantined and ' +
+        'blocked from dispensing, one under test, one on hold for a certificate discrepancy, ' +
+        'and sixteen approved.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Materials and Lots', href: '/products/materials-and-lots' },

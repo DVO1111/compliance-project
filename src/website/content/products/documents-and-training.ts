@@ -18,6 +18,12 @@ const documentsAndTraining: ProductPageContent = {
   path: '/products/documents-and-training',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-documents-and-training-hero.png',
+      alt:
+        'A personal training page: three documents to acknowledge, one overdue, and three steps ' +
+        'the user cannot sign until they do, each naming the SOP version that suspended them.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Documents and Training', href: '/products/documents-and-training' },

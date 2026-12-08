@@ -89,6 +89,13 @@ export const inspectionReadiness: SolutionPageContent = {
 export const batchReleaseControl: SolutionPageContent = {
   path: '/solutions/batch-release-control',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-batch-release-control-hero.png',
+      alt:
+        'A batch release decision with no blocks but two warnings that each need a written ' +
+        'rationale, shown beside the release signature panel and the deviations linked at that ' +
+        'moment.',
+    },
     breadcrumb: crumb('Batch Release Control', '/solutions/batch-release-control'),
     title: 'Release with everything in front of you.',
     standfirst: 'The decision, and the evidence for it, on one screen.',
@@ -139,6 +146,12 @@ export const batchReleaseControl: SolutionPageContent = {
 export const endToEndTraceability: SolutionPageContent = {
   path: '/solutions/end-to-end-traceability',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-end-to-end-traceability-hero.png',
+      alt:
+        'A backward genealogy trace from a rejected batch, listing every material lot used with ' +
+        'its supplier, quantity and state, several of them flagged.',
+    },
     breadcrumb: crumb('End-to-End Traceability', '/solutions/end-to-end-traceability'),
     title: 'One question. One chain.',
     standfirst: 'Which batches contained this lot? Which lots are in this batch?',
@@ -192,6 +205,13 @@ export const endToEndTraceability: SolutionPageContent = {
 export const deviationToCapa: SolutionPageContent = {
   path: '/solutions/deviation-to-capa',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-deviation-to-capa-hero.png',
+      alt:
+        'A five whys root cause analysis on a deviation about a weight check out of ' +
+        'specification, with each answer recorded and a determined root cause categorised as a ' +
+        'method failure.',
+    },
     breadcrumb: crumb('Deviation to CAPA', '/solutions/deviation-to-capa'),
     title: 'Nothing closes because someone clicked a button.',
     standfirst: 'From the event on the floor to the decision in the boardroom.',
@@ -244,6 +264,12 @@ export const deviationToCapa: SolutionPageContent = {
 export const licenceAndRegistrationTracking: SolutionPageContent = {
   path: '/solutions/licence-and-registration-tracking',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-licence-and-registration-tracking-hero.png',
+      alt:
+        'A licences and permits register showing expiry and renewal state: one expired and ' +
+        'blocking goods, three escalated, and renewal tasks counted against each.',
+    },
     breadcrumb: crumb(
       'Licence and Registration Tracking',
       '/solutions/licence-and-registration-tracking',
@@ -291,6 +317,13 @@ export const licenceAndRegistrationTracking: SolutionPageContent = {
 export const trainingCompliance: SolutionPageContent = {
   path: '/solutions/training-compliance',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-training-compliance-hero.png',
+      alt:
+        'A training report by department: eleven of fourteen people fully current, three with ' +
+        'signing suspended, and two whose blocking certificates have expired, each person ' +
+        'listed against each document.',
+    },
     breadcrumb: crumb('Training Compliance', '/solutions/training-compliance'),
     title: 'A signature from an untrained person is a finding.',
     standfirst: 'So the system refuses it.',
@@ -334,6 +367,12 @@ export const trainingCompliance: SolutionPageContent = {
 export const contractManufacturing: SolutionPageContent = {
   path: '/solutions/contract-manufacturing',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-contract-manufacturing-hero.png',
+      alt:
+        'A batch records list filtered by customer, showing which batches are own products and ' +
+        'which were made for named customers, with their current stage and status.',
+    },
     breadcrumb: crumb('Contract Manufacturing', '/solutions/contract-manufacturing'),
     title: 'Production for others. Accountability to all of them.',
     standfirst: 'The compliance obligation is shared. The records must be clear.',
@@ -380,6 +419,13 @@ export const contractManufacturing: SolutionPageContent = {
 export const calibrationAndCleaningControl: SolutionPageContent = {
   path: '/solutions/calibration-and-cleaning-control',
   hero: {
+    visual: {
+      src: '/website/heroes/solutions-calibration-and-cleaning-control-hero.png',
+      alt:
+        'A dispensing screen refusing a signature because the balance’s calibration expired, ' +
+        'showing the reading that cannot be saved and offering to switch to another balance or ' +
+        'notify the equipment owner.',
+    },
     breadcrumb: crumb(
       'Calibration and Cleaning Control',
       '/solutions/calibration-and-cleaning-control',

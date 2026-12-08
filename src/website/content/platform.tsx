@@ -30,6 +30,12 @@ const crumb = (label: string, href: string) => [
 export const lifecycleEngine: PlatformPageContent = {
   path: '/platform/lifecycle-engine',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-lifecycle-engine-hero.png',
+      alt:
+        'An approval rules screen: each step of the process in a row, naming who can sign it, ' +
+        'whether a second person must verify, and whether a password is required.',
+    },
     breadcrumb: crumb('Lifecycle Engine', '/platform/lifecycle-engine'),
     title: 'Your process, held as data.',
     standfirst: 'Every record moves through states you define.',
@@ -96,6 +102,13 @@ export const lifecycleEngine: PlatformPageContent = {
 export const electronicSignatures: PlatformPageContent = {
   path: '/platform/electronic-signatures',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-electronic-signatures-hero.png',
+      alt:
+        'An electronic signature dialog for a change control, stating what is being signed, its ' +
+        'version and content fingerprint, and the meaning of the signature in the signer’s own ' +
+        'words.',
+    },
     breadcrumb: crumb('Electronic Signatures', '/platform/electronic-signatures'),
     title: 'A signature should mean something.',
     standfirst: 'Who signed. What it meant. What they were looking at.',
@@ -202,6 +215,12 @@ export const auditTrail: PlatformPageContent = {
 export const lotGenealogy: PlatformPageContent = {
   path: '/platform/lot-genealogy',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-lot-genealogy-hero.png',
+      alt:
+        'A forward genealogy trace from one material lot, listing every batch it was dispensed ' +
+        'into with the quantity, date and state of each, two of them flagged as blocked.',
+    },
     breadcrumb: crumb('Lot Genealogy', '/platform/lot-genealogy'),
     title: 'Trace anything, either direction.',
     standfirst:
@@ -271,6 +290,13 @@ export const lotGenealogy: PlatformPageContent = {
 export const recordLocking: PlatformPageContent = {
   path: '/platform/record-locking',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-record-locking-hero.png',
+      alt:
+        'A closed and locked batch record, with a notice that its stages, readings and ' +
+        'signatures can no longer be changed, beside the corrections that were made while it ' +
+        'was still open.',
+    },
     breadcrumb: crumb('Record Locking', '/platform/record-locking'),
     title: 'Approved means approved.',
     standfirst: 'Locked at the server, not just greyed out on the screen.',
@@ -311,6 +337,12 @@ export const recordLocking: PlatformPageContent = {
 export const rolesAndPermissions: PlatformPageContent = {
   path: '/platform/roles-and-permissions',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-roles-and-permissions-hero.png',
+      alt:
+        'A roles and permissions matrix: each role in a row, each section in a column, and each ' +
+        'cell set to act, view or no access, with the QA release role held by one person.',
+    },
     breadcrumb: crumb('Roles and Permissions', '/platform/roles-and-permissions'),
     title: 'Control who can act, not just who can see.',
     standfirst: 'A QC analyst records results. A QA authority releases the batch.',
@@ -361,6 +393,13 @@ export const rolesAndPermissions: PlatformPageContent = {
 export const configuration: PlatformPageContent = {
   path: '/platform/configuration',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-configuration-hero.png',
+      alt:
+        'A company settings screen part-way through setup, with sections for sites and ' +
+        'departments, people and invitations, roles, approval rules, products, materials and ' +
+        'release conditions.',
+    },
     breadcrumb: crumb('Configuration', '/platform/configuration'),
     title: 'Built to be configured. Not forced onto you.',
     standfirst: 'Two manufacturers making the same product do not run the same process.',
@@ -404,6 +443,12 @@ export const configuration: PlatformPageContent = {
 export const evidenceExport: PlatformPageContent = {
   path: '/platform/evidence-export',
   hero: {
+    visual: {
+      src: '/website/heroes/platform-evidence-export-hero.png',
+      alt:
+        'A sealed evidence package from a backward trace, listing each file with its hash, ' +
+        'confirming all seven match the audit chain, and explaining what a mismatch would mean.',
+    },
     breadcrumb: crumb('Evidence Export', '/platform/evidence-export'),
     title: 'An inspection pack that assembles itself.',
     standfirst: 'What you hand over can be verified as unaltered.',

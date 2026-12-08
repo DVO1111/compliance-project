@@ -15,6 +15,13 @@ const certificateOfAnalysis: ProductPageContent = {
   path: '/products/certificate-of-analysis',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-certificate-of-analysis-hero.png',
+      alt:
+        'A certificate of analysis for a paracetamol batch, with the manufacturer, registration ' +
+        'and batch details above a table of test results against their acceptance criteria, ' +
+        'each marked as passing.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Certificate of Analysis', href: '/products/certificate-of-analysis' },

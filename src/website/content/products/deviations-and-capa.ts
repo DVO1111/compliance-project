@@ -16,6 +16,13 @@ const deviationsAndCapa: ProductPageContent = {
   path: '/products/deviations-and-capa',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-deviations-and-capa-hero.png',
+      alt:
+        'A batch record with release blocked by one open deviation — a weight check out of ' +
+        'specification on press RP-01 — shown beside the signed stages and the deviation that ' +
+        'caused it.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Deviations and CAPA', href: '/products/deviations-and-capa' },

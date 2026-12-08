@@ -22,6 +22,13 @@ const batchRelease: ProductPageContent = {
   path: '/products/batch-release',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-batch-release-hero.png',
+      alt:
+        'A batch release decision screen listing what blocks release: an open deviation with ' +
+        'product quality impact and an unsigned stage, with the QA release signature panel ' +
+        'awaiting them.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Batch Release', href: '/products/batch-release' },

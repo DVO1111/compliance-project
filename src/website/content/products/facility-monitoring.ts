@@ -15,6 +15,13 @@ const facilityMonitoring: ProductPageContent = {
   path: '/products/facility-monitoring',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-facility-monitoring-hero.png',
+      alt:
+        'An environmental monitoring trend for a compression hall, plotting settle-plate counts ' +
+        'rising week by week past the alert limit and over the action limit, with the zones ' +
+        'listed beneath.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Facility Monitoring', href: '/products/facility-monitoring' },

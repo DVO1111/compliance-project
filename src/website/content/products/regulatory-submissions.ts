@@ -18,6 +18,13 @@ const regulatorySubmissions: ProductPageContent = {
   path: '/products/regulatory-submissions',
 
   hero: {
+    visual: {
+      src: '/website/heroes/products-regulatory-submissions-hero.png',
+      alt:
+        'A NAPAMS registration application whose review is paused by a compliance directive, ' +
+        'with the review timeline showing days active and days paused, and the documents ' +
+        'submitted so far.',
+    },
     breadcrumb: [
       { label: 'Products', href: '/products' },
       { label: 'Regulatory Submissions', href: '/products/regulatory-submissions' },
