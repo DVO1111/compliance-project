@@ -25,6 +25,11 @@ export default function PlatformIndexPage({ onNavigate }: { onNavigate?: Navigat
           breadcrumb: [{ label: 'Platform', href: '/platform' }],
           title: 'The engine underneath is the point.',
           standfirst: 'Anyone can build a form. The difficulty is making the rules hold.',
+          visual: {
+            src: '/website/home-hero.svg',
+            alt:
+              'The Criateur compliance overview: batches in progress, open deviations, licences expiring and inspection readiness, with a signed approval and a passed line clearance.',
+          },
         }}
         onNavigate={onNavigate}
       />

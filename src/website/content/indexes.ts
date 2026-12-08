@@ -20,6 +20,11 @@ export const solutionsIndex: LinksIndexContent = {
     breadcrumb: [{ label: 'Solutions', href: '/solutions' }],
     title: 'Start from the problem, not the module.',
     standfirst: 'Eight situations. Each one solved by the same connected record.',
+    visual: {
+      src: '/website/screens/compliance-view.svg',
+      alt:
+        'An inspection readiness scorecard for the Ikeja plant’s NAFDAC GMP areas: documentation and training ready, calibration in progress and suppliers showing a gap, with a licence renewal timeline beneath it.',
+    },
   },
   links: [
     {
@@ -71,6 +76,11 @@ export const industriesIndex: LinksIndexContent = {
     breadcrumb: [{ label: 'Industries', href: '/industries' }],
     title: 'For operations that answer to a regulator.',
     standfirst: 'Six kinds of manufacturer. One connected record.',
+    visual: {
+      src: '/website/screens/dashboard.svg',
+      alt:
+        'A compliance overview for the Ikeja plant: eighteen items in progress, seven deviations, three licences due and a readiness score of 94 per cent, above a list of products showing one released, one awaiting QC and one rejected.',
+    },
   },
   links: [
     {

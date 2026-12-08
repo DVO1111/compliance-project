@@ -28,6 +28,11 @@ export const pharmaceuticals: IndustryPageContent = {
     breadcrumb: crumb('Pharmaceuticals', '/industries/pharmaceuticals'),
     title: 'Built around how a pharmaceutical quality operation runs.',
     standfirst: 'Including the parts that only matter when something goes wrong.',
+    visual: {
+      src: '/website/products/batch-records-hero.png',
+      alt:
+        'A batch record open on a tablet at the wet granulation stage, with in-process readings being entered against their limits.',
+    },
   },
   answerTo: {
     label: 'What you answer to',

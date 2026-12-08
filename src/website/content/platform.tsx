@@ -151,6 +151,11 @@ export const auditTrail: PlatformPageContent = {
     title: 'A record of everything, that can prove it was not changed.',
     standfirst: 'Every state-changing action. In sequence. Tamper-evident.',
     status: { label: 'STATUS', detail: 'Built.' },
+    visual: {
+      src: '/website/screens/audit-trail.svg',
+      alt:
+        'An audit trail for a paracetamol batch: the record created by a production supervisor, line clearance passed with two signatures, an approved electronic signature marked valid, and release to finished goods.',
+    },
   },
   main: {
     heading: 'How it works',

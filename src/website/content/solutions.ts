@@ -32,6 +32,11 @@ export const inspectionReadiness: SolutionPageContent = {
     breadcrumb: crumb('Inspection Readiness', '/solutions/inspection-readiness'),
     title: 'Be ready before NAFDAC schedules the visit.',
     standfirst: 'Not the week before. All year.',
+    visual: {
+      src: '/website/screens/compliance-view.svg',
+      alt:
+        'An inspection readiness scorecard for the Ikeja plant’s NAFDAC GMP areas: documentation and training ready, calibration in progress and suppliers showing a gap, with a licence renewal timeline beneath it.',
+    },
   },
   situation: {
     label: SITUATION,
