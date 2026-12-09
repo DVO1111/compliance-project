@@ -58,6 +58,12 @@
   --wb-on-navy-muted: #bbc3db; /* footer links, "Lagos, Nigeria", chevrons */
   --wb-rule-on-navy: rgba(187, 195, 219, 0.25); /* footer divider rules */
 
+  /* The divider on a white ground: the rules under each heading in the phone
+     menu (WB-N07-M). Sampled off that frame, where it is a flat #E9E7E1 one
+     CSS pixel thick — a warm grey of the cream family, not a tint of the navy
+     rule above, which is why it is its own token. */
+  --wb-rule-on-white: #e9e7e1;
+
   /* Body copy on white. A different, darker grey from --wb-ink-muted: the
      dropdown's one-line descriptions are #6E6E73, running body text on a
      page is #4A4A51. Both measured; do not collapse them into one. */

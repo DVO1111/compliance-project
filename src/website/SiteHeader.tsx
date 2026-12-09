@@ -99,9 +99,23 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenId(null);
       }}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center gap-7 px-5 py-3.5 lg:px-10 xl:px-[120px]">
+      {/*
+        The bar is shorter on a phone than on a desktop, and both numbers are
+        the design's: 58px tall with an 84x38 logo and a 16px gutter in
+        WB-N07-M, against 73.6 with a 100.8x45.645 logo on the 1440 frames. The
+        height is set on the row rather than through padding because the menu
+        trigger is a 44px tap target — larger than the logo — so padding alone
+        would make the phone bar 64 tall and miss the design by six pixels.
+      */}
+      <div className="mx-auto flex h-[58px] max-w-[1440px] items-center gap-7 px-4 lg:h-auto lg:px-10 lg:py-3.5 xl:px-[120px]">
         <SiteLink href={ROUTES.home} onNavigate={navigate} aria-label="Criateur — home" className="shrink-0">
-          <img src={LOGO} alt="Criateur" width={100.8} height={45.645} className="block" />
+          <img
+            src={LOGO}
+            alt="Criateur"
+            width={100.8}
+            height={45.645}
+            className="block h-[38px] w-[84px] lg:h-[45.645px] lg:w-[100.8px]"
+          />
         </SiteLink>
 
         {/* desktop nav */}
@@ -220,48 +234,84 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
         );
       })}
 
-      {/* mobile accordion */}
-      <div id={`${panelIdBase}-mobile`} hidden={!mobileOpen} className="border-t border-wb-rule xl:hidden">
-        <nav aria-label="Main" className="max-h-[calc(100vh-72px)] overflow-y-auto px-5 py-4">
+      {/*
+        THE PHONE MENU IS A WHITE SHEET, NOT A CONTINUATION OF THE NAVY BAR.
+        WB-N07-M draws the panel #FFFFFF with navy headings and grey
+        descriptions, and the bar above it stays navy. Building it as an
+        extension of the header is the obvious thing to do and it is wrong.
+
+        Each heading carries the rule BELOW itself, which is why the border is
+        on the button rather than the group: in the design the hairline
+        separates "Products" from its own items, not one group from the next.
+
+        The items show their blurb. It is the same `blurb` the desktop dropdown
+        uses — the designer's copy, already in nav.ts — and leaving it out was
+        the single biggest difference from the design frame.
+      */}
+      <div id={`${panelIdBase}-mobile`} hidden={!mobileOpen} className="bg-wb-white xl:hidden">
+        <nav
+          aria-label="Main"
+          className="max-h-[calc(100dvh-58px)] overflow-y-auto px-4 pb-5 pt-3 lg:max-h-[calc(100dvh-74px)]"
+        >
           {NAV_GROUPS.map((g) => {
             const expanded = mobileGroup === g.id;
             return (
-              <div key={g.id} className="border-b border-wb-rule last:border-b-0">
+              <div key={g.id}>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setMobileGroup(expanded ? null : g.id)}
-                  className="flex min-h-[52px] w-full items-center justify-between gap-3 text-left text-[15px] font-semibold text-wb-on-navy"
+                  className="flex min-h-[57px] w-full items-center justify-between gap-3 border-b border-wb-rule-on-white text-left text-[19px] font-semibold text-wb-ink"
                 >
                   {g.label}
-                  <img
-                    src={CHEVRON}
-                    alt=""
+                  {/*
+                    Not the shared chevron file: that one has stroke="#BBC3DB"
+                    baked in for a navy ground and all but disappears on white.
+                    Inline, it takes currentColor and follows the heading.
+                  */}
+                  <svg
+                    width={13}
+                    height={8}
+                    viewBox="0 0 9.06 5.59"
+                    fill="none"
                     aria-hidden="true"
-                    width={11}
-                    height={7}
                     className={expanded ? 'rotate-180 transition-transform' : 'transition-transform'}
-                  />
+                  >
+                    <path d="M0.53 0.53L4.53 4.53L8.53 0.53" stroke="currentColor" strokeWidth={1.5} />
+                  </svg>
                 </button>
                 {expanded && (
-                  <ul className="pb-3">
+                  <ul className="pb-3 pt-3">
                     <li>
                       <SiteLink
                         href={g.href}
                         onNavigate={navigate}
-                        className="block py-2.5 text-sm font-semibold text-wb-mint"
+                        className="block py-[5px] text-[15px] font-semibold leading-[20px] text-wb-green"
                       >
                         All {g.label.toLowerCase()}
                       </SiteLink>
                     </li>
                     {g.items.map((it) => (
                       <li key={it.href}>
+                        {/*
+                          20px leading on both lines, 5px above and below. The
+                          design puts each item on a 51px pitch; the browser
+                          default of 1.5 makes it 68 and the list runs a third
+                          of a screen longer than the frame.
+                        */}
                         <SiteLink
                           href={it.href}
                           onNavigate={navigate}
-                          className="block py-2.5 text-sm text-wb-on-navy-muted"
+                          className="block py-[5px]"
                         >
-                          {it.label}
+                          <span className="block text-[15px] font-semibold leading-[20px] text-wb-ink">
+                            {it.label}
+                          </span>
+                          {it.blurb && (
+                            <span className="block text-[13px] leading-[20px] text-wb-ink-muted">
+                              {it.blurb}
+                            </span>
+                          )}
                         </SiteLink>
                       </li>
                     ))}
@@ -271,7 +321,13 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
             );
           })}
 
-          <div className="mt-5 flex flex-col gap-3 pb-2">
+          {/*
+            Both are buttons the full width of the sheet, 10px apart. Sign In
+            is outlined, not a bare text link: a 1px #0D1933 border, measured
+            off the frame, so it reads as the second action rather than as
+            small print under the first.
+          */}
+          <div className="mt-5 flex flex-col gap-2.5 pb-2">
             <SiteLink
               href={ROUTES.requestDemo}
               onNavigate={navigate}
@@ -282,7 +338,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
             <SiteLink
               href={ROUTES.signIn}
               onNavigate={navigate}
-              className="py-2 text-center text-sm font-semibold text-wb-on-navy"
+              className="rounded-lg border border-wb-ink px-[22px] py-3.5 text-center text-[15px] font-semibold text-wb-ink"
             >
               Sign In
             </SiteLink>

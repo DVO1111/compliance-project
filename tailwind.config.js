@@ -80,6 +80,7 @@ export default {
           'on-navy': 'var(--wb-on-navy)',
           'on-navy-muted': 'var(--wb-on-navy-muted)',
           rule: 'var(--wb-rule-on-navy)',
+          'rule-on-white': 'var(--wb-rule-on-white)',
           green: 'var(--wb-green)',
           'green-hover': 'var(--wb-green-hover)',
           mint: 'var(--wb-mint)',
