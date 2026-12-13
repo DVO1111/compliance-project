@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { getPermissions, SYSTEM_ROLE_DEFAULTS, type Permissions } from '../lib/permissions';
+import {
+  getPermissions, getPermissionsForProfile, ALL_PERMISSIONS,
+  SYSTEM_ROLE_DEFAULTS, type Permissions,
+} from '../lib/permissions';
 
 describe('permissions — admin/executive role', () => {
   it('executive role gets full permissions (all true)', () => {
@@ -26,10 +29,73 @@ describe('permissions — admin/executive role', () => {
     expect(perms).toEqual(execPerms);
   });
 
-  it('"owner" maps to executive role', () => {
+  //  OWNER IS NO LONGER AN ALIAS FOR EXECUTIVE. `executive` withholds
+  //  canUpload and canViewTraining on purpose — the test above pins that,
+  //  and it is right for a role somebody is GIVEN. The owner of the
+  //  workspace is a different question: they can reach all of their own
+  //  workspace. Derived from the key list rather than written out, so a
+  //  new permission cannot quietly leave them out of one more thing.
+  it('"owner" grants every permission', () => {
     const perms = getPermissions({ profileRole: 'owner' });
-    const execPerms = getPermissions({ profileRole: 'executive' });
-    expect(perms).toEqual(execPerms);
+    expect(perms).toEqual(ALL_PERMISSIONS);
+    expect(Object.values(perms).every(Boolean)).toBe(true);
+  });
+
+  it('"owner" reaches the two things executive deliberately does not', () => {
+    expect(getPermissions({ profileRole: 'owner' }).canUpload).toBe(true);
+    expect(getPermissions({ profileRole: 'owner' }).canViewTraining).toBe(true);
+  });
+});
+
+/*
+ *  THE WORKSPACE ROLE IS THE ONE THAT COUNTS.
+ *
+ *  provision_profile writes `profiles.role` as 'content_creator' for every
+ *  new account — deliberately, so a client cannot ask for a privilege at
+ *  signup. Resolving permissions from that column alone therefore handed
+ *  the owner of a workspace an all-false grid and a "Content Creator"
+ *  label. These cover the reported case directly.
+ */
+describe('permissions — the workspace role outranks profiles.role', () => {
+  const ownerWithPinnedProfile = {
+    role: 'content_creator',
+    company_role: 'owner',
+    module_access: null,
+    customPermissions: null,
+  };
+
+  it('an owner whose profile says content_creator still gets everything', () => {
+    expect(getPermissionsForProfile(ownerWithPinnedProfile as any)).toEqual(ALL_PERMISSIONS);
+  });
+
+  it('content_creator on its own still grants nothing', () => {
+    const perms = getPermissions({ profileRole: 'content_creator' });
+    expect(Object.values(perms).some(Boolean)).toBe(false);
+  });
+
+  it('an owner is not narrowed by a module list or a custom role', () => {
+    expect(getPermissionsForProfile({
+      ...ownerWithPinnedProfile, module_access: ['dashboard'],
+    } as any)).toEqual(ALL_PERMISSIONS);
+    expect(getPermissionsForProfile({
+      ...ownerWithPinnedProfile, customPermissions: { canViewMembers: false },
+    } as any)).toEqual(ALL_PERMISSIONS);
+  });
+
+  it('a QA role resolves to the quality grid, not to nothing', () => {
+    const qa = getPermissions({ workspaceRole: 'qa_manager' });
+    expect(qa).toEqual(getPermissions({ profileRole: 'quality' }));
+    expect(Object.values(qa).some(Boolean)).toBe(true);
+  });
+
+  it('QA is still not everything — separation of duties is not relaxed', () => {
+    const qa = getPermissions({ workspaceRole: 'qa_manager' });
+    expect(qa).not.toEqual(ALL_PERMISSIONS);
+  });
+
+  it('the legacy column is still the fallback when there is no membership', () => {
+    expect(getPermissionsForProfile({ role: 'Executive', company_role: null } as any))
+      .toEqual(getPermissions({ profileRole: 'executive' }));
   });
 });
 

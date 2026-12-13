@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Bell, CheckCheck, AlertTriangle, Filter, Loader2 } from 'lucide-react';
 import { useNotifications } from '../../hooks/useNotifications';
 import { useAuth } from '../../contexts/AuthContext';
-import { getPermissions } from '../../lib/permissions';
+import { getPermissionsForProfile } from '../../lib/permissions';
 import { logger } from '../../lib/logger';
 
 const TYPE_LABEL: Record<string, string> = {
@@ -57,7 +57,7 @@ export default function NotificationsPage() {
 
     const userId = user?.id ?? null;
     const companyId = (profile as any)?.company_id ?? null;
-    const perms = getPermissions({ profileRole: profile?.role, customPermissions: (profile as any)?.customPermissions });
+    const perms = getPermissionsForProfile(profile as any);
 
     const { items, loading, unreadCount, markRead, markAllRead } = useNotifications({ userId, companyId });
 

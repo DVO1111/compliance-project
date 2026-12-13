@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/react';
-import { getPermissions } from './lib/permissions';
+import { getPermissionsForProfile } from './lib/permissions';
 import { appPath, appUrl, SIGN_IN_PATHS, WORKSPACE_PATH } from './lib/routing';
 import AccessDenied from './components/Common/AccessDenied';
 import PageErrorFallback from './components/Common/PageErrorFallback';
@@ -758,12 +758,7 @@ function AppContent() {
 
   const industryType = (profile as any)?.industry_type as string | null | undefined;
   const isLogisticsProfile = industryType?.trim().toLowerCase() === 'logistics & courier';
-  const perms = getPermissions({
-    profileRole: profile?.role,
-    customPermissions: (profile as any)?.customPermissions,
-    moduleAccess: (profile as any)?.module_access,
-    industryType,
-  });
+  const perms = getPermissionsForProfile(profile as any, industryType);
 
   if (profile && !profile.company_id) {
     // If there's a pending invite token, accept it first instead of creating a new company.

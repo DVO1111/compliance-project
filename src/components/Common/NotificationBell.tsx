@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Bell, CheckCheck, Loader2, AlertTriangle } from "lucide-react";
 import { useNotifications } from "../../hooks/useNotifications";
 import { useAuth } from "../../contexts/AuthContext";
-import { getPermissions } from "../../lib/permissions";
+import { getPermissionsForProfile } from "../../lib/permissions";
 import type { PageId } from "../Layout/MainLayout";
 import { logger } from '../../lib/logger';
 
@@ -44,7 +44,7 @@ export default function NotificationBell() {
   const userId = user?.id ?? null;
   const companyId = (profile as any)?.company_id ?? null;
 
-  const perms = getPermissions({ profileRole: profile?.role, customPermissions: (profile as any)?.customPermissions });
+  const perms = getPermissionsForProfile(profile as any);
 
   const { items, loading, unreadCount, markRead, markAllRead } =
     useNotifications({ userId, companyId });

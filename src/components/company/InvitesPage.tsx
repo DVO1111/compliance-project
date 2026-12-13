@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../contexts/AuthContext";
-import { getPermissions } from "../../lib/permissions";
+import { getPermissionsForProfile } from "../../lib/permissions";
 import { MODULE_DEFINITIONS, type ModuleKey } from "../../lib/moduleAccess";
 import {
   Upload, Scale, BarChart3, ShieldAlert, FileText,
@@ -46,11 +46,7 @@ const STATUS_STYLES: Record<string, string> = {
 
 export default function InvitesPage() {
   const { profile } = useAuth();
-  const perms = getPermissions({
-    profileRole: profile?.role,
-    customPermissions: (profile as any)?.customPermissions,
-    moduleAccess: (profile as any)?.module_access,
-  });
+  const perms = getPermissionsForProfile(profile as any);
   const companyId = profile?.company_id ?? null;
 
   const [invites, setInvites] = useState<InviteRow[]>([]);

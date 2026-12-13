@@ -515,19 +515,54 @@ export const EMPTY_PERMISSIONS: Permissions = {
   canViewBilling: false,
 };
 
+/**
+ * Everything, derived rather than written out.
+ *
+ * The owner of a workspace can reach all of it. Spelling that out as a
+ * literal would mean a new permission key silently defaulting an owner to
+ * `false` — which is exactly how `executive` came to be missing `canUpload`
+ * and `canViewTraining` while reading as the top of the tree. Deriving it
+ * from EMPTY_PERMISSIONS means a key cannot be added without the owner
+ * getting it.
+ *
+ * This is NOT a security boundary. Row-level security is; it never consults
+ * this file. What this decides is what the interface offers.
+ */
+export const ALL_PERMISSIONS: Permissions = Object.fromEntries(
+  Object.keys(EMPTY_PERMISSIONS).map((k) => [k, true]),
+) as Permissions;
+
 function norm(v?: string | null) {
   return (v ?? "").trim().toLowerCase();
 }
 
-/** Map any legacy role string to its canonical key */
+/**
+ * Map any role string to its canonical key.
+ *
+ * TWO REGISTERS REACH THIS, and they do not share a vocabulary.
+ * `company_members.role` is the company_role enum — owner, admin, legal,
+ * marketing, viewer — and is the authoritative statement of what somebody is
+ * in a workspace. `profiles.role` is the legacy single-tenant column, which
+ * on the live database holds a mixture accumulated over time: Executive,
+ * content_creator, legal_partner, compliance_officer. Both are normalised
+ * here so neither has to be tidied in place.
+ *
+ * `owner` resolves to itself rather than to `executive`: an owner gets
+ * everything, and `executive` is a narrower role that happens to be near it.
+ */
 function canonicalRole(role: string): string {
   const r = norm(role);
+  if (r === "owner") return "owner";
   if (r === "marketing") return "marketing";
-  if (r === "compliance" || r === "legal") return "compliance";
-  if (r === "executive" || r === "exec" || r === "owner" || r === "admin") return "executive";
+  if (r === "compliance" || r === "legal" || r === "legal / compliance" ||
+      r === "compliance_officer" || r === "legal_partner") return "compliance";
+  if (r === "executive" || r === "exec" || r === "admin" ||
+      r === "administrator" || r === "super_admin") return "executive";
   if (r === "agency" || r === "external" || r === "vendor") return "agency";
   if (r === "auditor") return "auditor";
-  if (r === "quality" || r === "qa" || r === "quality_manager" || r === "production") return "quality";
+  if (r === "quality" || r === "qa" || r === "quality_manager" ||
+      r === "qa_manager" || r === "qa_officer" || r === "production" ||
+      r === "production_supervisor" || r === "qc_analyst") return "quality";
   return r;
 }
 
@@ -568,12 +603,36 @@ function applyIndustrySuppression(perms: Permissions, industryType?: string | nu
  * hides sector-irrelevant modules (e.g. pharma/content modules for logistics companies).
  */
 export function getPermissions(opts?: {
+  /**
+   * `company_members.role` for the ACTIVE workspace — what the person is
+   * here, written server-side by create_company or by the invite. This is
+   * the authoritative register and is preferred over `profileRole`.
+   */
+  workspaceRole?: string | null;
   profileRole?: string | null;
   customPermissions?: Partial<Permissions> | null;
   moduleAccess?: string[] | null;
   industryType?: string | null;
 }): Permissions {
   let base: Permissions;
+
+  //  THE WORKSPACE ROLE WINS, and `profiles.role` is only a fallback.
+  //
+  //  provision_profile writes `profiles.role` as 'content_creator' for
+  //  everyone, deliberately: it is the least privileged value, and pinning
+  //  it is what stops a client asking for a privilege at signup. It is
+  //  therefore a FLOOR, not a statement of what somebody is — and reading
+  //  it as one is what put the owner of a workspace on an all-false grid
+  //  with "Content Creator" under their name.
+  const effectiveRole = opts?.workspaceRole?.trim() || opts?.profileRole || '';
+  const canon = canonicalRole(effectiveRole);
+
+  //  An owner reaches all of their own workspace, and nothing narrows that
+  //  — not a module list, not a custom role. Both of those describe what an
+  //  invited member was given; an owner was not invited.
+  if (canon === 'owner') {
+    return applyIndustrySuppression(ALL_PERMISSIONS, opts?.industryType);
+  }
 
   // Path 1: module-level access assigned at invite time
   if (opts?.moduleAccess && opts.moduleAccess.length > 0) {
@@ -582,10 +641,33 @@ export function getPermissions(opts?: {
     // Path 2: custom role permissions override legacy role
     base = { ...EMPTY_PERMISSIONS, ...opts.customPermissions };
   } else {
-    // Path 3: legacy role string
-    const canon = canonicalRole(opts?.profileRole ?? '');
+    // Path 3: the role string, workspace first
     base = SYSTEM_ROLE_DEFAULTS[canon] ?? { ...EMPTY_PERMISSIONS };
   }
 
   return applyIndustrySuppression(base, opts?.industryType);
+}
+
+/**
+ * The same resolution, taking the profile the app already holds.
+ *
+ * Every call site used to pass `profileRole: profile?.role` and nothing
+ * else, so every one of them resolved from the wrong register. Giving them
+ * one function to call means the next screen cannot reintroduce that by
+ * forgetting a field.
+ */
+export function getPermissionsForProfile(profile: {
+  role?: string | null;
+  company_role?: string | null;
+  module_access?: string[] | null;
+  customPermissions?: Partial<Permissions> | null;
+  industry_type?: string | null;
+} | null | undefined, industryTypeOverride?: string | null): Permissions {
+  return getPermissions({
+    workspaceRole: profile?.company_role,
+    profileRole: profile?.role,
+    customPermissions: profile?.customPermissions,
+    moduleAccess: profile?.module_access,
+    industryType: industryTypeOverride ?? profile?.industry_type,
+  });
 }

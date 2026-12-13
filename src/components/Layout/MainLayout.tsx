@@ -1,4 +1,4 @@
-import { getPermissions } from '../../lib/permissions';
+import { getPermissionsForProfile } from '../../lib/permissions';
 import { getIndustryCategory } from '../../lib/regulatoryProfile';
 import { resolveWorkRoles, pageOpenableBy, PAGE_SECTION } from '../../lib/access/roleAccess';
 import { Fragment, ReactNode, useEffect, useState, type CSSProperties } from 'react';
@@ -464,12 +464,7 @@ export default function MainLayout({
   //  manufacture or move goods.
   const usesManufacturingQuality =
     industryCategory !== 'financial' && industryCategory !== 'advertising';
-  const perms = getPermissions({
-    profileRole: profile?.role,
-    customPermissions: (profile as any)?.customPermissions,
-    moduleAccess: (profile as any)?.module_access,
-    industryType,
-  });
+  const perms = getPermissionsForProfile(profile as any, industryType);
 
   // ✅ Listen for programmatic navigation events
   useEffect(() => {
@@ -726,10 +721,16 @@ export default function MainLayout({
     return true;
   });
 
-  //  "Head of Quality", from ONB-01. An underscored permission role is
-  //  the fallback and is tidied on the way out, so `content_creator`
-  //  reads as "Content Creator" rather than as a database value.
+  //  "Head of Quality", from ONB-01. Where no job title was given, the
+  //  fallback is what this person is in THIS workspace — company_members.role
+  //  — and only then the legacy profiles.role.
+  //
+  //  IT USED TO FALL BACK TO profiles.role ALONE, which provision_profile
+  //  pins to 'content_creator' for everybody. The owner of a workspace saw
+  //  "Content Creator" under their own name, naming a job nobody in a GMP
+  //  workspace holds and contradicting what they actually are.
   const jobTitleLabel = ((profile as any)?.job_title as string | undefined)?.trim()
+    || ((profile as any)?.company_role as string | undefined)?.replace(/_/g, ' ')
     || (profile?.role ?? '').replace(/_/g, ' ');
 
   // Auditor portal mode: show only Audit Workspace

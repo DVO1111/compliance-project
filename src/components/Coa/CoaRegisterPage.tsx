@@ -15,7 +15,7 @@ import {
     FileText, ShieldCheck, FlaskConical,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { getPermissions } from '../../lib/permissions';
+import { getPermissionsForProfile } from '../../lib/permissions';
 import { resolveWorkRoles, sectionAccessFor } from '../../lib/access/roleAccess';
 import { logger } from '../../lib/logger';
 import {
@@ -53,12 +53,7 @@ export default function CoaRegisterPage() {
     const [filter, setFilter] = useState<StatusFilter>('all');
     const [approvingId, setApprovingId] = useState<string | null>(null);
 
-    const perms = getPermissions({
-        profileRole: profile?.role,
-        customPermissions: (profile as any)?.customPermissions,
-        moduleAccess: (profile as any)?.module_access,
-        industryType: (profile as any)?.industry_type,
-    });
+    const perms = getPermissionsForProfile(profile as any);
     // QA sign-off is the same authority that manages controls and evidence.
     //  PM-03's `CoA register` column: Act for the QA Officer and QA
     //  Manager. This used to read canManageGrcControls ||

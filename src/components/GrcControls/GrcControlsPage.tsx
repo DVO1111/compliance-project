@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { getPermissions } from '../../lib/permissions';
+import { getPermissionsForProfile } from '../../lib/permissions';
 import {
     getControlsEnriched,
     createControl,
@@ -29,10 +29,7 @@ import {
 
 export default function GrcControlsPage() {
     const { user, profile } = useAuth();
-    const perms = getPermissions({
-        profileRole: profile?.role,
-        customPermissions: (profile as any)?.customPermissions,
-    });
+    const perms = getPermissionsForProfile(profile as any);
     const companyId = (profile as any)?.company_id as string | null;
 
     // Data

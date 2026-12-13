@@ -23,7 +23,7 @@ import DailyQuizWidget from "./widgets/DailyQuizWidget";
 import UpcomingDeadlinesWidget from "./widgets/UpcomingDeadlinesWidget";
 import ActiveWorkflowsWidget from "./widgets/ActiveWorkflowsWidget";
 import { useAuth } from "../../contexts/AuthContext";
-import { getPermissions } from "../../lib/permissions";
+import { getPermissionsForProfile } from "../../lib/permissions";
 import DashboardSection from "./ui/DashboardSection";
 import MetricCard from "./ui/MetricCard";
 import ThemeSwitcher from "./ui/ThemeSwitcher";
@@ -158,12 +158,7 @@ export default function DashboardPage({
   const industryType = (profile as any)?.industry_type as string | null | undefined;
   const isLogisticsProfile = industryType?.trim().toLowerCase() === 'logistics & courier';
 
-  const perms = getPermissions({
-    profileRole: profile?.role,
-    customPermissions: (profile as any)?.customPermissions,
-    moduleAccess: (profile as any)?.module_access,
-    industryType,
-  });
+  const perms = getPermissionsForProfile(profile as any, industryType);
 
   // Derived access flags for gating fetches and KPI cards
   // Content submission metrics are irrelevant for logistics companies
@@ -832,7 +827,7 @@ function ContextArea({
 }: {
   companyId?: string;
   userId?: string;
-  perms: ReturnType<typeof getPermissions>;
+  perms: ReturnType<typeof getPermissionsForProfile>;
   jurisdictionFilter: string | null;
   pipeline: any;
   isExecutive: boolean;

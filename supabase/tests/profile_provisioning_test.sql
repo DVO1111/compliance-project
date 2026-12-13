@@ -93,7 +93,8 @@ BEGIN
   INSERT INTO auth.users(id,email) VALUES
     (u_own,'pprov-owner@local.test'),
     (u_att,'pprov-attacker@local.test'),
-    (u_inv,'pprov-invitee@local.test')
+    (u_inv,'pprov-invitee@local.test'),
+    ('00000000-0000-6200-b000-000000000013','pprov-nocompany@local.test')
     ON CONFLICT (id) DO NOTHING;
 
   --  The sign-in allowlist (20261017000000) gates provisioning, so these
@@ -107,7 +108,8 @@ BEGIN
       ('pprov-owner@local.test',    'pprov fixture'),
       ('pprov-attacker@local.test', 'pprov fixture'),
       ('pprov-invitee@local.test',  'pprov fixture'),
-      ('pprov-guest@local.test',    'pprov fixture')
+      ('pprov-guest@local.test',    'pprov fixture'),
+      ('pprov-nocompany@local.test','pprov fixture')
       ON CONFLICT (email) DO NOTHING;
   END IF;
 
@@ -378,9 +380,46 @@ BEGIN
   PERFORM pprov_assert('E6','default_jurisdiction survives', v_jur='NG', coalesce(v_jur,'NULL'));
   PERFORM pprov_assert('E7','primary_markets survives', v_mkt=ARRAY['NG'], coalesce(v_mkt::text,'NULL'));
   PERFORM pprov_assert('E8','onboarding_completed survives', v_onb=false, coalesce(v_onb::text,'NULL'));
-  PERFORM pprov_assert('E9','and the role is still the least-privileged one',
-    v_role='content_creator', coalesce(v_role,'NULL'));
+  --  THE ROLE FOLLOWS THE MEMBERSHIP, since 20261217000000.
+  --
+  --  This used to assert 'content_creator' — the least privileged value,
+  --  pinned for everybody. The intent behind that was right: the role is
+  --  server-assigned and a client cannot ask for one. The effect was not:
+  --  this caller created the company one line above and is its OWNER, and
+  --  'content_creator' satisfies none of the 51 row-level security
+  --  policies that test profiles.role, so the owner of a workspace was
+  --  refused by every one of them.
+  --
+  --  It is still server-assigned and there is still no parameter for it.
+  --  It is now derived from the company_members row the function has
+  --  already verified, which create_company wrote.
+  PERFORM pprov_assert('E9','the owner of the company is provisioned as admin',
+    v_role='admin', coalesce(v_role,'NULL'));
 END $e2$;
+
+-- =====================================================================
+--  E10 — and with no company there is still no privilege to be had
+-- =====================================================================
+--  The guard that matters: a caller who names no company has no
+--  membership to derive from, and must land on the least privileged
+--  value. If deriving the role ever became a way to ask for one, this is
+--  the assertion that fails.
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-6200-b000-000000000013","role":"authenticated"}',false);
+SET ROLE authenticated;
+DO $e3$
+DECLARE r jsonb; v_msg text;
+BEGIN
+  BEGIN
+    r := public.provision_profile('pprov-nocompany@local.test','No Company',NULL,
+           NULL, false, NULL, NULL, NULL);
+    PERFORM pprov_assert('E10','no company named, so the least-privileged role stands',
+      (r->>'role')='content_creator', coalesce(r->>'role','NULL'));
+  EXCEPTION WHEN others THEN
+    GET STACKED DIAGNOSTICS v_msg = MESSAGE_TEXT;
+    PERFORM pprov_assert('E10','no company named, so the least-privileged role stands', false, v_msg);
+  END;
+END $e3$;
+RESET ROLE;
 
 
 -- =====================================================================

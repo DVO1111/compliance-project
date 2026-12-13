@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../contexts/AuthContext";
-import { getPermissions } from "../../lib/permissions";
+import { getPermissionsForProfile } from "../../lib/permissions";
 import { MODULE_DEFINITIONS, getModuleLabel } from "../../lib/moduleAccess";
 import { logger } from '../../lib/logger';
 import { UserPlus, RefreshCw, Trash2, Users } from "lucide-react";
@@ -38,7 +38,7 @@ function getInitials(name: string | null | undefined, email: string | null | und
 export default function MembersPage() {
   const { profile } = useAuth();
   const companyId = profile?.company_id ?? null;
-  const perms = getPermissions({ profileRole: profile?.role, customPermissions: (profile as any)?.customPermissions });
+  const perms = getPermissionsForProfile(profile as any);
 
   const [members, setMembers] = useState<MemberRow[]>([]);
   const [loading, setLoading] = useState(true);

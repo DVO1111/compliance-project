@@ -37,6 +37,23 @@ export async function validateMutation(
 
   // 3. Verify Permissions if specified
   if (requiredPermission) {
+    //  THE WORKSPACE ROLE, read here rather than inferred from the profile.
+    //  `profiles.role` is pinned to the least privileged value by
+    //  provision_profile, so resolving from it alone refuses the owner of
+    //  the workspace their own actions. company_members is the register
+    //  that says what somebody is here, and this function is already
+    //  reading from the database as the trusted source.
+    let workspaceRole: string | null = null;
+    {
+      const { data: membership } = await (supabase as any)
+        .from('company_members')
+        .select('role')
+        .eq('user_id', userId)
+        .eq('company_id', companyId)
+        .maybeSingle();
+      workspaceRole = (membership?.role as string | undefined) ?? null;
+    }
+
     let customPermissions = null;
     if (profile.custom_role_id) {
       const { data: role } = await (supabase as any)
@@ -48,6 +65,7 @@ export async function validateMutation(
     }
 
     const perms = getPermissions({
+      workspaceRole,
       profileRole: profile.role,
       customPermissions
     });
