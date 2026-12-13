@@ -1,6 +1,15 @@
 --  THE PERSON WHO CREATES A WORKSPACE IS ITS OWNER, AND THE PROFILE
 --  SHOULD SAY SO.
 --
+--  ALREADY APPLIED TO PRODUCTION, under a different version. The live
+--  ledger records it as 20261213203421_owner_profile_role_from_membership
+--  — Supabase stamps its own timestamp on apply — while this file is
+--  numbered 20261217000000. The NAME matches, which is what the ledger is
+--  compared on, and the content is the same. Do not re-apply it expecting
+--  a no-op on the UPDATE at the foot of this file: it is written to be
+--  safe to run twice (nothing is 'content_creator' and an owner any
+--  more), but it is a data statement and worth reading before you do.
+--
 --  WHAT WAS WRONG. provision_profile wrote `profiles.role` as
 --  'content_creator' for every new account. That was a deliberate choice
 --  and a good one as far as it went: the role is server-assigned with no
@@ -225,12 +234,22 @@ END $$;
 --  active OWNER membership and the profile still carries the pinned
 --  default. An owner who was given some other role on purpose, and every
 --  non-owner, is left alone.
+--
+--  ANY OWNED WORKSPACE, not the one profiles.company_id happens to name.
+--  An earlier version of this correlated the membership to the profile's
+--  own company_id, which read as the careful choice and was not: two of
+--  the eight accounts own a workspace OTHER than the one their profile
+--  points at, and would have been left refused by all 51 policies for no
+--  reason anyone could have explained. profiles.role is a single
+--  profile-level column and is not scoped to a workspace, so the question
+--  it answers is "is this person an owner", not "an owner of this one".
+--  Where they may exercise it is still decided per workspace, by policies
+--  that test membership as well as role.
 UPDATE public.profiles p
    SET role = 'admin'
  WHERE p.role = 'content_creator'
    AND EXISTS (
      SELECT 1 FROM public.company_members m
       WHERE m.user_id    = p.id
-        AND m.company_id = p.company_id
         AND m.status     = 'active'
         AND m.role::text = 'owner');
