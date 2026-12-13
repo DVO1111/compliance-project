@@ -322,6 +322,51 @@ END $e$;
 RESET ROLE;
 
 
+-- =====================================================================
+--  F — the shape of the policies, not just one session's reads
+-- =====================================================================
+--  WHY THIS IS STRUCTURAL AND NOT A READ. The live database carried a
+--  SELECT policy on audit_logs whose entire condition was a role test —
+--  'Legal / Compliance' or 'Executive' — with no company and no
+--  membership. Permissive policies are OR-ed, so it read every company's
+--  audit trail regardless of the correctly scoped policies beside it.
+--
+--  B1 and B2 above did not catch it and could not have: the fixtures
+--  hold profiles.role = 'admin', and the leaking policy named two roles
+--  the local CHECK constraint does not even admit, so no session this
+--  suite can create would have tripped it. Asserting on the POLICY
+--  rather than on a read is what closes that gap — and it catches the
+--  next unscoped policy too, whatever role it happens to name.
+--
+--  Crude on purpose: mentioning the company proves nothing about whether
+--  the scope is correct. It does prove the policy says something about
+--  tenancy, which is exactly what the one that leaked did not.
+DO $f$
+DECLARE v_bad text; n int;
+BEGIN
+  SELECT string_agg(policyname, ', '), count(*)
+    INTO v_bad, n
+    FROM pg_policies
+   WHERE schemaname = 'public'
+     AND tablename  = 'audit_logs'
+     AND cmd        = 'SELECT'
+     AND permissive = 'PERMISSIVE'
+     AND coalesce(qual, '') NOT LIKE '%company_id%'
+     AND coalesce(qual, '') NOT LIKE '%is_company_member%'
+     AND coalesce(qual, '') NOT LIKE '%app_has_company_role%';
+
+  PERFORM ti_assert('F1','audit_logs: every permissive SELECT policy carries a tenant condition',
+    coalesce(n,0) = 0, coalesce(v_bad, 'none'));
+
+  --  And the table is not readable with no policy at all standing in the
+  --  way, which would make the above vacuously true.
+  SELECT count(*) INTO n FROM pg_policies
+   WHERE schemaname='public' AND tablename='audit_logs' AND cmd='SELECT';
+  PERFORM ti_assert('F2','audit_logs: there is at least one SELECT policy to scope',
+    n >= 1, n||' policy(ies)');
+END $f$;
+
+
 -- ── results ──────────────────────────────────────────────────────────
 SELECT set_config('request.jwt.claims','',false);
 \echo ''
