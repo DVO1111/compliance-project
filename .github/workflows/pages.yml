@@ -23,7 +23,11 @@
 #    - No redirect rules. The SPA fallback is done by copying
 #      index.html to 404.html: Pages serves 404.html for any unmatched
 #      path, with a 404 status, and the app then routes normally. Good
-#      enough for people, not for crawlers.
+#      enough for people, not for crawlers — which is why the build no
+#      longer relies on it for the marketing routes. The prerender step
+#      writes a real file per route, so each one is served with a 200 and
+#      the words already in the body; 404.html is left for paths that
+#      genuinely do not exist, which is what it is for.
 #    - A project site lives under /<repo>/, so the build sets
 #      VITE_BASE_PATH and the app strips that prefix when it reads the
 #      route. With a custom domain the base is '/' instead.
@@ -133,7 +137,50 @@ jobs:
         #  Pages has no redirect rules, so an unknown path would 404
         #  instead of reaching the app's router. Serving index.html as
         #  the 404 page is the standard way round it.
+        #
+        #  BEFORE THE PRERENDER, DELIBERATELY. The next step rewrites
+        #  dist/index.html into the prerendered HOME page. Copy it after
+        #  that and 404.html becomes the home page — served under a 404
+        #  status, carrying a canonical to "/". Taking the copy here keeps
+        #  the fallback the neutral shell it is meant to be.
         run: cp dist/index.html dist/404.html
+
+      - name: Prerender the marketing routes
+        #  WHY THIS IS NOT OPTIONAL POLISH. Everything above ships a
+        #  single-page app: one real file, and every other URL answered by
+        #  404.html — with a 404 STATUS. A person never notices, because
+        #  the bundle boots and routes. A crawler is simply told the page
+        #  does not exist, which is why 56 of the 57 marketing routes could
+        #  not be indexed at all.
+        #
+        #  This writes a real file per route — dist/products/batch-records/
+        #  index.html and so on — so Pages answers each with a 200 and the
+        #  words already in the body. It also writes sitemap.xml and
+        #  robots.txt from the same route list, so the sitemap cannot drift
+        #  from what was actually published.
+        #
+        #  The app still boots and takes over; nothing changes for a person.
+        run: node scripts/website/prerender.mjs dist
+
+      - name: Fail if the prerender did not cover the site
+        #  A silent partial prerender is the bad case: most routes indexed,
+        #  a few still 404 to crawlers, and nothing in the log to say which.
+        #  The route count comes from the app's own WEBSITE_PATHS, so this
+        #  only has to check the floor and that the entry points exist.
+        run: |
+          pages=$(find dist -name index.html | wc -l)
+          echo "prerendered pages: $pages"
+          if [ "$pages" -lt 50 ]; then
+            echo "::error::Only $pages prerendered pages — expected one per marketing route (57 at the time of writing)."
+            exit 1
+          fi
+          for f in dist/sitemap.xml dist/robots.txt dist/products/batch-records/index.html; do
+            if [ ! -s "$f" ]; then echo "::error::missing or empty: $f"; exit 1; fi
+          done
+          if grep -q '<div id="root"></div>' dist/products/batch-records/index.html; then
+            echo "::error::dist/products/batch-records/index.html has an empty root — the prerender produced no markup."
+            exit 1
+          fi
 
       #  NOT `enablement: true`. The workflow token cannot create a
       #  Pages site — GitHub answers "Resource not accessible by

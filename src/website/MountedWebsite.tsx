@@ -32,6 +32,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import WebsiteApp, { isWebsitePath } from './WebsiteApp';
+import { applyHead } from './seo';
 import type { DemoRequest } from './pages/RequestADemoPage';
 import { appPath, appUrl } from '../lib/routing';
 import { submitWaitlist } from '../lib/waitlist';
@@ -60,6 +61,20 @@ export default function MountedWebsite({
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  //  THE HEAD FOLLOWS THE ROUTE.
+  //
+  //  On first load it is already right — the prerender wrote it into the
+  //  file that was served, and this sets the same values again. It earns
+  //  its place from the second page onwards: a click changes the URL
+  //  without fetching anything, so without this the tab, the history
+  //  entry and the canonical all still describe the page the visitor
+  //  arrived on. Crawlers are served the prerendered file and never reach
+  //  this path; it is the person, their history and anything reading the
+  //  document that this is for.
+  useEffect(() => {
+    applyHead(path);
+  }, [path]);
 
   const go = useCallback((href: string) => {
     try {
