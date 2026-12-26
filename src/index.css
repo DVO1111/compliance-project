@@ -2,11 +2,15 @@
    Self-hosted, so it is served same-origin and satisfies `font-src 'self'`. */
 @import '@fontsource-variable/mulish';
 
-/* The marketing site runs on its own three-family stack, per the landing-page
-   design: Bricolage Grotesque for headings, Sora for body, IBM Plex Mono for
-   labels and machine data. Self-hosted for the same CSP reason — a Google
-   Fonts <link> would be blocked outright. */
-@import '@fontsource-variable/bricolage-grotesque';
+/* The marketing site runs on Sora for both headings and body, with IBM Plex
+   Mono for labels and machine data. Self-hosted for the same CSP reason — a
+   Google Fonts <link> would be blocked outright.
+
+   BRICOLAGE GROTESQUE IS GONE. It used to set the headings; the design moved
+   them onto Sora across the website and the app. Its @fontsource import is
+   removed here, which is what actually stops the font being downloaded —
+   the package is still in package.json and can come out whenever the
+   lockfile is next touched. Nothing references the family any more. */
 @import '@fontsource-variable/sora';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';

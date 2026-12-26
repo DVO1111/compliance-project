@@ -17,10 +17,17 @@
  *
  * MEASURED VALUES. The hero is node 575:996 read through the Figma MCP: navy
  * ground, 1200px column, 64px gutter between copy and visual, 56px of top
- * padding, H1 Bricolage SemiBold 44/50 at -0.44px tracking, standfirst Sora
+ * padding, H1 SemiBold 44/50 at -0.44px tracking, standfirst Sora
  * 20/30 in #BBC3DB, breadcrumb IBM Plex Mono 12. The band grounds were
  * sampled off the rendered page: problem and related #FFFFFF, how-it-works
  * #FBF9F5, closing #3E7A41.
+ *
+ * THE H1 WAS BRICOLAGE GROTESQUE when those values were measured; the
+ * design has since moved every heading onto Sora. The SIZES above still
+ * hold — only the family moved — but the -0.44px tracking was read off
+ * Bricolage, and Sora is the wider face. It has not been re-measured
+ * against the updated frames, so treat the tracking as inherited rather
+ * than confirmed.
  */
 
 import { Fragment, type ReactNode } from 'react';

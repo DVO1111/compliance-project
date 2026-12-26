@@ -203,7 +203,10 @@
      WHY THIS IS NAVY AND NOT THE PRODUCT'S #08131A GROUND. It is the
      design's own decision, stated in the ONB-00 notes frame: "Visual
      layer moves to the v2 system: CR Blue / Navy theme tokens,
-     Bricolage + Sora, green action colour." An earlier version of this
+     Bricolage + Sora, green action colour." (That quote predates the
+     move of every heading onto Sora — the pairing it names is now Sora
+     alone. It is left as the design wrote it; only the family changed,
+     not the decision it is cited for.) An earlier version of this
      comment called the divergence an open question; it is not one. The
      navy is the direction, and these tokens are scoped to the surfaces
      drawn in it rather than replacing the product-wide palette, so the
@@ -498,12 +501,18 @@
   --nv-light-zone-none-text:   #6e6e73;
 
   /* ── Navy: type, per the design and the mobile adaptation rules ──
-      title    Bricolage 32/38 desktop, 24/30 mobile
+      title    Sora 32/38 desktop, 24/30 mobile
       body     Sora 15/22 desktop, 14/20 mobile
       meta     IBM Plex Mono 11/16, unchanged on mobile
      Controls stay 40 px high on both, which with full-width hit areas
-     and 8 px spacing gives an effective target of 44 px or more. */
-  --nv-font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+     and 8 px spacing gives an effective target of 44 px or more.
+
+     The title was Bricolage Grotesque until the design moved every
+     heading onto Sora. The SIZES above are unchanged — only the family
+     moved — but Sora is the wider face, so anything that was tuned to
+     the pixel against Bricolage's metrics is worth re-measuring rather
+     than assumed. */
+  --nv-font-display: 'Sora', system-ui, -apple-system, sans-serif;
   --nv-font-body:    'Sora', system-ui, -apple-system, sans-serif;
   --nv-font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --nv-control-height: 40px;

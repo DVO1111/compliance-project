@@ -19,12 +19,13 @@ const { chromium } = createRequire('/home/user/compliance-project/package.json')
 import fs from 'node:fs';
 const R = '/home/user/compliance-project';
 const b64 = (p) => fs.readFileSync(p).toString('base64');
-const bricolage = b64(`${R}/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2`);
+//  Sora alone. The headline was Bricolage Grotesque until the design moved
+//  every heading onto Sora; the card follows the brand rather than keeping
+//  a face the product no longer uses.
 const sora = b64(`${R}/node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2`);
 const logo = b64(`${R}/public/criateur-logo-white.svg`);
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:'Bricolage';src:url(data:font/woff2;base64,${bricolage}) format('woff2');font-weight:200 800;}
 @font-face{font-family:'Sora';src:url(data:font/woff2;base64,${sora}) format('woff2');font-weight:100 800;}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#0d1933;display:flex;flex-direction:column;
@@ -32,8 +33,11 @@ body{width:1200px;height:630px;background:#0d1933;display:flex;flex-direction:co
 .glow{position:absolute;right:-180px;top:-180px;width:620px;height:620px;border-radius:50%;
  background:radial-gradient(circle,rgba(143,209,150,.16) 0%,rgba(13,25,51,0) 70%)}
 img{width:119.2px;height:54px;display:block}  /* both dimensions: the logo SVG carries preserveAspectRatio="none" and stretches to fill if only one is given */
-h1{font-family:'Bricolage',sans-serif;font-weight:600;font-size:64px;line-height:1.1;
- letter-spacing:-1.4px;color:#fff;max-width:980px}
+/*  Sora is the wider face: at 64px the headline ran past the card, so the
+    size comes down a step and the tracking eases from -1.4px. Measured on
+    the render, not guessed. */
+h1{font-family:'Sora',sans-serif;font-weight:600;font-size:58px;line-height:1.12;
+ letter-spacing:-1.1px;color:#fff;max-width:1000px}
 .sub{font-size:25px;line-height:1.45;color:#bbc3db;max-width:860px;margin-top:22px}
 .foot{display:flex;align-items:center;gap:14px;font-size:19px;color:#8fd196;letter-spacing:.14em;
  text-transform:uppercase;font-weight:600}

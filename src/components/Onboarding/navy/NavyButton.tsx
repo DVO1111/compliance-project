@@ -4,6 +4,11 @@
  * The Figma description is a complete behavioural spec, and every clause
  * of it is implemented here rather than paraphrased:
  *
+ *   (The family in this quote is out of date: the design has since moved
+ *   every heading onto Sora, and --nv-font-display resolves there now.
+ *   The quote is left as written rather than edited, because it is the
+ *   design's words and not ours; everything else in it still holds.)
+ *
  *   "Button. Height 40, radius 8, padding 0 18, gap 8, Bricolage
  *    Grotesque SemiBold 15/20. Focus: 2 px CR Blue Light (#183470)
  *    outside stroke, same on every variant (CSS: outline 2px solid

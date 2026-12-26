@@ -10,10 +10,11 @@
  * — `--abyss` #08131A is `--lp-bg`, `--green` #478D4B is
  * `--lp-accent-strong`, `--green-glow` #7EC48C is `--lp-accent`, and the
  * line and dim values match `--lp-line` / `--lp-t2` / `--lp-t3` exactly —
- * so nothing new is introduced here. Likewise the three families it asks
- * for (Bricolage Grotesque, Sora, IBM Plex Mono) are already the
- * `--lp-font-display` / `--lp-font` / `--lp-font-mono` tokens, bundled
- * through @fontsource.
+ * so nothing new is introduced here. Likewise the families it asks for are
+ * already the `--lp-font-display` / `--lp-font` / `--lp-font-mono` tokens,
+ * bundled through @fontsource. Display and body now both resolve to Sora,
+ * since the design moved the headings off Bricolage Grotesque; the two
+ * tokens stay separate because they carry different weights.
  *
  * THE THREE TEXT SLOTS
  * --------------------

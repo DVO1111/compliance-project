@@ -447,10 +447,16 @@ export function MarketingStyles() {
         --lp-dim: rgba(207, 222, 255, 0.66);
 
         /* ── Type families ────────────────────────
-           Three, per the design. Loaded once in index.css; self-hosted so
-           they satisfy the app's font-src 'self' CSP. (No backticks in this
-           block — it lives inside a template literal.) */
-        --lp-font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', Georgia, serif;
+           Two, per the design: Sora sets the headings and the body, IBM
+           Plex Mono the machine data. Loaded once in index.css; self-hosted
+           so they satisfy the app's font-src 'self' CSP. (No backticks in
+           this block — it lives inside a template literal.)
+
+           Display was Bricolage Grotesque until the design moved every
+           heading onto Sora. The token is kept distinct from --lp-font
+           even though both now name Sora: they carry different weights,
+           and the seam is what lets the headings move again later. */
+        --lp-font-display: 'Sora Variable', Sora, system-ui, sans-serif;
         --lp-font: 'Sora Variable', Sora, system-ui, sans-serif;
         --lp-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -480,12 +486,16 @@ export function MarketingStyles() {
       .lp-section[id] { scroll-margin-top: 88px; }
 
       /* ── Typography ─────────────────────────
-         Three families with distinct jobs, per the landing-page design:
-         Bricolage Grotesque sets every heading, Sora carries running text,
-         and IBM Plex Mono is reserved for labels and machine-produced data
-         (batch ids, spec limits, timestamps) so measured values read as
-         measured rather than written. Sizes and tracking are the design's,
-         converted from px to em where they need to scale. */
+         Two families with distinct jobs, per the landing-page design: Sora
+         sets every heading and carries running text, and IBM Plex Mono is
+         reserved for labels and machine-produced data (batch ids, spec
+         limits, timestamps) so measured values read as measured rather
+         than written. Sizes and tracking are the design's, converted from
+         px to em where they need to scale.
+
+         It was three until the design moved the headings off Bricolage
+         Grotesque. Weight and size still separate a heading from body
+         text; the face no longer does. */
       .lp-display {                                  /* 64px */
         font-family: var(--lp-font-display);
         font-size: clamp(2.5rem, 4.6vw, 4rem);

@@ -125,7 +125,18 @@ export default {
         sans: ['Mulish Variable', 'Mulish', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         // Marketing-site families. The app keeps Mulish; these are used by
         // the landing pages via the --lp-font-* tokens.
-        display: ['Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Georgia', 'serif'],
+        //
+        // DISPLAY IS SORA, NOT BRICOLAGE GROTESQUE. The design moved the
+        // headings onto the body face across both surfaces — the website
+        // H1s now read Sora SemiBold in the file, as does the app chrome.
+        // Bricolage had become the house face of every generated design on
+        // the web this year, which is the whole reason for the move.
+        //
+        // Display and body naming the same family is deliberate, and the
+        // two tokens are kept apart rather than collapsed: they carry
+        // different weights and tracking, and keeping the seam means the
+        // headings can be moved again without touching every call site.
+        display: ['Sora Variable', 'Sora', 'system-ui', 'sans-serif'],
         body: ['Sora Variable', 'Sora', 'system-ui', 'sans-serif'],
         mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
