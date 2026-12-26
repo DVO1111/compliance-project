@@ -41,10 +41,19 @@ function Eyebrow({ children, onDark = false }: { children: string; onDark?: bool
   );
 }
 
+/**
+ * 36/25 rather than 38/26, for the same reason the H1s came down: Sora is
+ * the wider face. Of the 126 heading-and-width combinations below H1 on
+ * this site, these were the only two that wrapped further than they were
+ * drawn — "Your operation is connected. Your compliance is scattered."
+ * went to two lines at 38px in this 1080px column, and "Honest about
+ * where we are." went to two at 26px on a phone. 37px and 26px still
+ * broke; 36 and 25 do not.
+ */
 function SectionHeading({ children, onDark = false }: { children: string; onDark?: boolean }) {
   return (
     <h2
-      className={`mt-5 max-w-[1080px] font-display text-[clamp(26px,3.4vw,38px)] font-semibold leading-[1.12] tracking-[-0.3px] ${
+      className={`mt-5 max-w-[1080px] font-display text-[clamp(25px,3.2vw,36px)] font-semibold leading-[1.12] tracking-[-0.3px] ${
         onDark ? 'text-white' : 'text-wb-ink'
       }`}
     >
