@@ -172,7 +172,26 @@ export function PageHero({
             </nav>
           )}
 
-          <h1 className="font-display text-[clamp(32px,4.2vw,44px)] font-semibold leading-[1.14] tracking-[-0.44px] text-white">
+          {/*
+            39/29 RATHER THAN 44/32, BECAUSE THE FACE CHANGED. Those were
+            measured off the Bricolage frames; Sora is 11.1% wider at this
+            size, and at 44px sixteen of the fifty-seven headings wrapped to
+            one more line than they were drawn with. The sizes come down by
+            about the same proportion the face grew, so the line counts are
+            the ones in the design.
+
+            Not guessed: every heading was measured in both faces at each
+            half-step, in this hero's own 520px column and in the 350px it
+            gets on a phone. 40px still overflowed one; 30px overflowed two.
+            At 39/29 nothing wraps further than it did, and two headings
+            come out a line shorter.
+
+            The -0.44px tracking is unchanged and is NOT proportional — at
+            39px it works out tighter than the design's ratio, which helps
+            the fit rather than hurting it. It was read off Bricolage, so
+            what Sora should carry is still a question for the design.
+          */}
+          <h1 className="font-display text-[clamp(29px,3.7vw,39px)] font-semibold leading-[1.14] tracking-[-0.44px] text-white">
             {title}
           </h1>
 

@@ -128,7 +128,15 @@ export default function HomePage({ onNavigate }: { onNavigate?: NavigateHandler 
       {/* ── hero ─────────────────────────────────────────────────────────── */}
       <Band tone="navy" className="pt-16">
         <div className="max-w-[46rem]">
-          <h1 className="font-display text-[clamp(34px,5vw,56px)] font-semibold leading-[1.06] tracking-[-0.5px] text-white">
+          {/*
+            THE MINIMUM COMES DOWN, THE MAXIMUM DOES NOT. This hero has a
+            736px column of its own — wider than the templates' 520 — and
+            measured in it, Sora still sets this headline in two lines at
+            56px, so the desktop size is the design's and stays. On a phone
+            the column is 350px and 34px wrapped it to four lines where
+            Bricolage took three; 33px puts it back to three.
+          */}
+          <h1 className="font-display text-[clamp(33px,5vw,56px)] font-semibold leading-[1.06] tracking-[-0.5px] text-white">
             The operating system for regulated manufacturing.
           </h1>
           <p className="mt-5 text-[clamp(18px,2.2vw,22px)] font-semibold leading-snug text-wb-mint">
