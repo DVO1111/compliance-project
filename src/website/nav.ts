@@ -140,7 +140,6 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'About Criateur', href: '/company/about-criateur', blurb: 'Why we are building this, and why here.' },
       { label: 'Our Approach', href: '/company/our-approach', blurb: 'How the product is made, and who tests it.' },
-      { label: 'Advisors', href: '/company/advisors', blurb: 'The practitioners who review our work.' },
       { label: 'Pilot Programme', href: '/company/pilot-programme', blurb: 'How a manufacturer starts working with us.' },
       { label: 'Careers', href: '/company/careers', blurb: 'Working at Criateur.' },
       { label: 'Contact', href: '/company/contact', blurb: 'Reach the team.' },
@@ -164,15 +163,17 @@ export const SITE_COPYRIGHT = '© 2026 Criateur. Lagos, Nigeria.';
 /**
  * The footer's bottom bar.
  *
- * WB-SEO lists no /privacy-policy or /terms-of-use page, and the Company menu
- * describes Legal and Privacy as "Privacy Policy and Terms of Use" — one page
- * carrying both. So both links point there rather than at URLs that would 404.
+ * /privacy-policy NOW EXISTS — the design added WB-C09 — so the Privacy
+ * Policy link points at it. /terms-of-use still has no page, so that link
+ * continues to point at Legal and Privacy, which the Company menu describes
+ * as "Privacy Policy and Terms of Use". Pointing it at a URL that would 404
+ * is the thing being avoided, and that has not changed for Terms.
  *
  * Cookie Settings has no page and should not have one: it opens the consent
  * UI. There is no consent UI yet, so it is deliberately absent from this list
  * rather than present and inert. Add it when there is something to open.
  */
 export const FOOTER_LEGAL: WebsiteLink[] = [
-  { label: 'Privacy Policy', href: '/company/legal-and-privacy' },
+  { label: 'Privacy Policy', href: '/company/privacy-policy' },
   { label: 'Terms of Use', href: '/company/legal-and-privacy' },
 ];

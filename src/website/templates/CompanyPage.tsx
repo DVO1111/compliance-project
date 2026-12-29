@@ -68,7 +68,13 @@ export default function CompanyPage({
             return <StatementBand key={i} label={b.label} lines={b.lines} />;
           case 'rows':
             return (
-              <HowItWorksBand key={i} heading={b.heading} rows={b.rows} tone={b.tone ?? 'cream'} />
+              <HowItWorksBand
+                key={i}
+                heading={b.heading}
+                rows={b.rows}
+                tone={b.tone ?? 'cream'}
+                onNavigate={onNavigate}
+              />
             );
           case 'steps':
             return <StepsBand key={i} heading={b.heading} steps={b.steps} />;

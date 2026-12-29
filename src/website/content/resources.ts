@@ -12,10 +12,11 @@
  * The listed titles are what is planned. They have no URLs — WB-SEO defines
  * none — so they render as rows rather than links. See ResourceListBand.
  *
- * WB-R07 ends with "[ support email ]" where an address belongs. That is the
- * designer's placeholder and it is transcribed as-is: inventing an address
- * for a real company's contact page would be worse than showing that one is
- * still to be filled in.
+ * WB-R07 ended with "[ support email ]" where an address belongs. The design
+ * has since filled it in as hello@criateur.com, so that is what it says. It
+ * was never guessed from the domain while it was still a placeholder:
+ * inventing an address for a real company's contact page would have been
+ * worse than showing that one was still to be filled in.
  */
 
 import type { ResourcePageContent } from '../templates/ResourcePage';
@@ -390,10 +391,10 @@ export const helpCentre: ResourcePageContent = {
       body: 'The Help Centre opens with the pilot. Until then, pilot companies receive documentation directly.',
     },
     {
-      //  The frame's own placeholder. See this file's header.
+      //  Was the frame's own placeholder; the design has since filled it in.
       kind: 'note',
       label: 'Need help now?',
-      body: '[ support email ]',
+      body: 'hello@criateur.com',
     },
   ],
 };

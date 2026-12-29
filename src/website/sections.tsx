@@ -815,6 +815,16 @@ export interface HowItWorksRow {
   title: string;
   paras: string[];
   lists?: HowItWorksList[];
+  /**
+   * Makes the term a link.
+   *
+   * Only the Legal and Privacy page uses it, and only since the design
+   * added a Privacy Policy page for it to point at. Terms of Use and
+   * Cookie Settings sit in the same list without one, because the first
+   * has no page and the second has nothing to open — a row that looks
+   * like a link and goes nowhere is worse than a row that does not.
+   */
+  href?: string;
 }
 
 /**
@@ -828,11 +838,14 @@ export function HowItWorksBand({
   heading,
   rows,
   tone = 'cream',
+  onNavigate,
 }: {
   /** Optional: the glossary is the same definition list with no heading. */
   heading?: string;
   rows: HowItWorksRow[];
   tone?: 'cream' | 'white';
+  /** Only needed where a row carries an `href`. */
+  onNavigate?: NavigateHandler;
 }) {
   return (
     <Band tone={tone} className="py-20">
@@ -853,7 +866,13 @@ export function HowItWorksBand({
               }`}
             >
               <dt className="w-full shrink-0 text-[15px] font-semibold text-wb-ink lg:w-[367px]">
-                {r.title}
+                {r.href ? (
+                  <SiteLink href={r.href} onNavigate={onNavigate} className="hover:underline">
+                    {r.title}
+                  </SiteLink>
+                ) : (
+                  r.title
+                )}
               </dt>
               <dd className="m-0 min-w-0 flex-1 space-y-3">
                 {r.paras.map((p) => (

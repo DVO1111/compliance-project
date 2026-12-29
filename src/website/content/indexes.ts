@@ -188,11 +188,6 @@ export const companyIndex: LinksIndexContent = {
       blurb: 'How the product is made, and who tests it.',
     },
     {
-      label: 'Advisors',
-      href: '/company/advisors',
-      blurb: 'The practitioners who review our work.',
-    },
-    {
       label: 'Pilot Programme',
       href: '/company/pilot-programme',
       blurb: 'How a manufacturer starts working with us.',

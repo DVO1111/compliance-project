@@ -1,5 +1,9 @@
 /**
- * The eight Company pages — WB-C01 … WB-C08.
+ * The Company pages — WB-C01 … WB-C09.
+ *
+ * WB-C03, Advisors, was removed from the design and is removed here: the
+ * Company index no longer lists it and no frame remains for it. WB-C09,
+ * Privacy Policy, is new and is at the foot of this file.
  *
  * Copy transcribed from the frames.
  *
@@ -30,7 +34,7 @@ export const about: CompanyPageContent = {
   path: '/company/about-criateur',
   hero: {
     breadcrumb: crumb('About Criateur', '/company/about-criateur'),
-    title: 'Built in Lagos. For manufacturers here.',
+    title: 'Built with practitioners for Nigerian regulated manufacturing.',
     demo: false,
   },
   blocks: [
@@ -65,9 +69,12 @@ export const about: CompanyPageContent = {
       kind: 'statement',
       label: 'Criateur exists to close that gap.',
       lines: [
-        { text: 'Not a foreign system adapted for Nigeria.', size: 'heading' },
         {
-          text: 'One built here, for the regulators our customers actually answer to.',
+          text: 'Most enterprise quality and manufacturing systems are adapted from Western markets, carrying heavy implementation overhead and rigid workflows that ignore how Nigerian factories actually run. Meanwhile, local manufacturers rely on fragmented paper batch records, disconnected spreadsheets, and last-minute audit scrambles to satisfy NAFDAC, SON, and PCN requirements.',
+          size: 'body',
+        },
+        {
+          text: 'We founded Criateur to replace that friction with infrastructure engineered specifically for the Nigerian operational and regulatory environment.',
           size: 'heading',
         },
       ],
@@ -108,8 +115,8 @@ export const ourApproach: CompanyPageContent = {
   path: '/company/our-approach',
   hero: {
     breadcrumb: crumb('Our Approach', '/company/our-approach'),
-    title: 'How we build.',
-    standfirst: 'Details come from people who have been through it.',
+    title: 'Our Approach.',
+    standfirst: 'Compliance is an operational discipline, not a quarterly scramble.',
     demo: false,
   },
   blocks: [
@@ -117,7 +124,7 @@ export const ourApproach: CompanyPageContent = {
       kind: 'prose',
       lines: [
         {
-          text: 'Every module is reviewed by quality and regulatory practitioners at Nigerian manufacturers. They tell us where our assumptions are wrong. We fix them.',
+          text: 'We design systems that enforce quality at the exact moment work happens on the floor, eliminating the gap between daily production and audit readiness.',
           size: 'body',
         },
         { text: 'That is why the details are what they are.', size: 'heading' },
@@ -180,63 +187,13 @@ export const ourApproach: CompanyPageContent = {
   ],
 };
 
-export const advisors: CompanyPageContent = {
-  path: '/company/advisors',
-  hero: {
-    breadcrumb: crumb('Advisors', '/company/advisors'),
-    title: 'Advisors.',
-    standfirst: 'Quality, regulatory and compliance practitioners who review what we build.',
-    demo: false,
-  },
-  blocks: [
-    {
-      kind: 'prose',
-      lines: [
-        {
-          text: 'They have run quality operations, led regulatory affairs and worked on the regulator’s side. They read our work and tell us where it does not match practice.',
-          size: 'body',
-        },
-      ],
-    },
-    {
-      //  Three placeholder entries, exactly as the frame has them. Naming a
-      //  real practitioner who has not agreed to be named would be a
-      //  fabricated endorsement, so these stay bracketed until the company
-      //  supplies the names.
-      kind: 'rows',
-      rows: [
-        {
-          title: '[ Advisor name ]',
-          paras: [
-            '[ Role and organisation ]',
-            '[ Two lines on what they have done and what they review for us ]',
-          ],
-        },
-        {
-          title: '[ Advisor name ]',
-          paras: [
-            '[ Role and organisation ]',
-            '[ Two lines on what they have done and what they review for us ]',
-          ],
-        },
-        {
-          title: '[ Advisor name ]',
-          paras: [
-            '[ Role and organisation ]',
-            '[ Two lines on what they have done and what they review for us ]',
-          ],
-        },
-      ],
-    },
-  ],
-};
-
 export const pilotProgramme: CompanyPageContent = {
   path: '/company/pilot-programme',
   hero: {
     breadcrumb: crumb('Pilot Programme', '/company/pilot-programme'),
-    title: 'Work with us on your own process.',
-    standfirst: 'A pilot is how a company starts, and how the product gets sharper.',
+    title: 'Validate Criateur on your own production lines before any commitment.',
+    standfirst:
+      'We are partnering with a select group of Nigerian pharmaceutical and food manufacturers to run parallel, zero-cost floor pilots alongside existing paper workflows.',
     demo: false,
   },
   blocks: [
@@ -282,7 +239,7 @@ export const pilotProgramme: CompanyPageContent = {
       label: 'What we ask of you',
       lines: [
         {
-          text: 'Your time, access to the process, and honest feedback. Your feedback is welcome and it is not binding. We decide what we build.',
+          text: 'Access to your QA and production leads, time on the floor to map your workflows accurately, and candid feedback wherever the system needs refinement to fit your operations.',
           size: 'body',
         },
       ],
@@ -292,22 +249,7 @@ export const pilotProgramme: CompanyPageContent = {
       label: 'What you get',
       lines: [
         {
-          text: 'A system configured to your process, direct influence on what we build next, and early-adopter terms [ to be set out in the pilot agreement ].',
-          size: 'body',
-        },
-      ],
-    },
-    {
-      kind: 'statement',
-      label: 'Where we are',
-      lines: [
-        {
-          text: 'The compliance and regulatory products are built. The manufacturing layer is in build and enters pilot use in November.',
-          size: 'body',
-        },
-        { text: 'A simple agreement protects both sides.', size: 'heading' },
-        {
-          text: 'Confidentiality in both directions. You own your data. We own the software.',
+          text: 'Full platform access, workflow configuration, operator onboarding, and dedicated engineering support at zero software or setup cost during the pilot period.',
           size: 'body',
         },
       ],
@@ -367,14 +309,20 @@ export const contact: CompanyPageContent = {
   },
   blocks: [
     {
-      //  Every address is the frame's placeholder. The one that looks real,
-      //  [hello@criateur.com], is bracketed in the design too; it is not
-      //  unbracketed here on the strength of looking plausible.
+      //  THESE WERE ALL PLACEHOLDERS AND THREE OF THEM ARE NOT ANY MORE.
+      //  The design has since filled in general enquiries, pilots and
+      //  support; they are unbracketed here because the frame unbracketed
+      //  them, not because they look plausible.
+      //
+      //  Careers is still bracketed in the design — the frame literally
+      //  reads "[hello@criateur.com", open bracket and no close — so it
+      //  stays a placeholder here. Guessing that it is the same address as
+      //  general enquiries would be inventing a routing decision.
       kind: 'rows',
       rows: [
-        { title: 'General enquiries', paras: ['[ hello@criateur.com ]'] },
-        { title: 'Pilots and partnerships', paras: ['[ email ]'] },
-        { title: 'Support for pilot users', paras: ['[ email ]'] },
+        { title: 'General enquiries', paras: ['hello@criateur.com'] },
+        { title: 'Pilots and partnerships', paras: ['partnership@criateur.com'] },
+        { title: 'Support for pilot users', paras: ['partnership@criateur.com'] },
         { title: 'Careers', paras: ['[ email ]'] },
         { title: 'Where we are', paras: ['Lagos, Nigeria'] },
       ],
@@ -430,11 +378,23 @@ export const securityAndTrust: CompanyPageContent = {
       ],
     },
     {
+      //  This also absorbs half of the Pilot Programme's old "Where we
+      //  are" block, which the design dropped: the data-ownership sentence
+      //  is here now. Its build-status sentence is still on the industries
+      //  pages and on every product page's status line. Its confidentiality
+      //  sentence — "Confidentiality in both directions. We own the
+      //  software." — is in neither the design nor the site any more.
+      //
+      //  WAS A PLACEHOLDER, NOW A COMMITMENT. The design dropped "Where
+      //  your data is" — hosting region, encryption, backup frequency, all
+      //  still unwritten — and put this in its place. Nothing here is
+      //  invented: it is the frame's sentence, and the same statement
+      //  appears under "Data in the platform" on the Privacy Policy.
       kind: 'statement',
-      label: 'Where your data is',
+      label: 'Operational Data Ownership',
       lines: [
         {
-          text: '[ Hosting provider and region. Encryption in transit and at rest. Backup frequency. Retention. Deletion on request. To be completed from the one-page technical statement. ]',
+          text: 'During pilot and production deployments, manufacturers retain ownership of all batch records, SOPs, formulations, and quality data entered into Criateur.',
           size: 'body',
         },
       ],
@@ -472,7 +432,6 @@ export const securityAndTrust: CompanyPageContent = {
         },
       ],
     },
-    { kind: 'note', label: 'Report a security concern', body: '[ security email ]' },
   ],
 };
 
@@ -486,14 +445,21 @@ export const legalAndPrivacy: CompanyPageContent = {
   },
   blocks: [
     {
-      //  Rows, not links: WB-SEO defines no URL for a privacy policy or terms
-      //  of use, and there is no cookie consent mechanism for a "Cookie
-      //  Settings" control to open — which is also why the footer omits it.
-      //  Three dead links on the legal page would be a poor joke.
+      //  STILL ROWS, BUT ONE OF THEM IS NOW A REAL PAGE. The design has
+      //  added WB-C09, so /company/privacy-policy exists and the Privacy
+      //  Policy row links to it. Terms of Use and Cookie Settings remain
+      //  rows: the design still defines no page for the first and there is
+      //  no cookie consent mechanism for the second to open. Dead links on
+      //  the legal page would be a poor joke.
+      //
+      //  The company details are no longer a placeholder — the design
+      //  gives the registered name and number. The address is still absent
+      //  there, so it is still absent here.
       kind: 'rows',
       rows: [
         {
           title: 'Privacy Policy',
+          href: '/company/privacy-policy',
           paras: [
             'What we collect, why, how long we keep it, who can see it, and how to have it removed.',
           ],
@@ -502,7 +468,7 @@ export const legalAndPrivacy: CompanyPageContent = {
         { title: 'Cookie Settings', paras: [] },
         {
           title: 'Company details',
-          paras: ['[ Registered company name, registration number, registered address. ]'],
+          paras: ['CRIATEUR LTD, RC - 7864651', '[ Registered address. ]'],
         },
       ],
     },
@@ -511,13 +477,142 @@ export const legalAndPrivacy: CompanyPageContent = {
   closing: false,
 };
 
+/**
+ * WB-C09, the page the design added after this file was first written.
+ *
+ * TRANSCRIBED, NOT COMPOSED. It is a privacy notice, so every line below
+ * is the frame's own wording and the square brackets are the frame's own
+ * too — [registered address], [6 months], [21 days], [hosting provider]
+ * and the rest are unresolved in the design and stay unresolved here.
+ * Filling them from what looks reasonable would be inventing the terms on
+ * which a company processes personal data, which is not a thing to guess.
+ *
+ * THE FRAME HOLDS TWO DRAFTS. "Legal" contains two children both named
+ * "Privacy Policy body 1", 2403px and 2533px tall, stacked. They differ:
+ * the taller one names the service-provider categories under "Who can
+ * see it" and adds a "Transfers outside Nigeria" section, where the
+ * shorter one says only that staff and trusted providers can see it. The
+ * taller is transcribed here on the reasoning that it is a superset and
+ * says more rather than less about where data goes — but that is a guess
+ * about which draft is current, and it should be confirmed before this
+ * page is published.
+ *
+ * NOT READY TO BE PUBLIC AS IT STANDS. A privacy notice carrying visible
+ * placeholders is worse than no page, because it reads as the policy
+ * while telling a reader nothing they could rely on. It is built so the
+ * site matches the design and so the remaining gaps are visible and
+ * countable; it should not go out until they are closed.
+ */
+export const privacyPolicy: CompanyPageContent = {
+  path: '/company/privacy-policy',
+  hero: {
+    breadcrumb: crumb('Privacy Policy', '/company/privacy-policy'),
+    title: 'Privacy policy.',
+    standfirst:
+      'This policy explains what we collect through criateur.com, why, how long we keep it, who can see it, and how to have it removed.',
+    demo: false,
+  },
+  blocks: [
+    {
+      kind: 'note',
+      label: 'Last updated',
+      body: '[ Date of publication. ]',
+    },
+    {
+      kind: 'rows',
+      rows: [
+        {
+          title: 'Who we are',
+          paras: [
+            'CRIATEUR LTD (RC 7864651), [ registered address ], is responsible for the personal data described here. Contact us at hello@criateur.com.',
+            '[ Data protection officer: name and contact. ]',
+          ],
+        },
+        {
+          title: 'What we collect',
+          paras: [
+            'When you request a demo, apply for a pilot or contact us, we collect the business contact details you give us: your name, work email, role, company name and the details of your inquiry.',
+            '[ We also collect technical information, such as your IP address, browser type and the pages you visit. ]',
+          ],
+        },
+        {
+          title: 'Why we use it',
+          paras: [
+            'Each use of your information is listed with its lawful basis.',
+            'Respond to your inquiry — [ legitimate interests ].',
+            'Schedule a product walkthrough — [ legitimate interests, or steps you asked for before a contract ].',
+            'Coordinate a pilot evaluation — [ steps you asked for before a contract, or performing one ].',
+            'Run non-essential cookies, if used — your consent.',
+            'We do not sell, rent or trade contact lists. [ We do not make decisions about you by automated means alone. ]',
+          ],
+        },
+        {
+          title: 'Who can see it',
+          paras: [
+            'Criateur staff who handle your inquiry can see your information. We also use service providers that process it for us: [ hosting provider ], [ email provider ], [ CRM or scheduling tool ], [ analytics provider ].',
+            'We may disclose information where the law requires it.',
+          ],
+        },
+        {
+          title: 'Transfers outside Nigeria',
+          paras: [
+            '[ Some of our providers store information in [ countries ]. We transfer it only where Nigerian law allows, using [ the safeguard relied on ]. ]',
+          ],
+        },
+        {
+          title: 'How long we keep it',
+          paras: [
+            'Inquiries that do not lead to a pilot or contract — [ 6 months ] after our last contact.',
+            'Inquiries that lead to a pilot or contract — [ 24 months ] after the relationship ends, or longer where the law requires.',
+            'We then delete the information.',
+          ],
+        },
+        {
+          title: 'Your rights',
+          paras: [
+            'You can ask us to confirm whether we hold your data and give you a copy, correct anything inaccurate, or delete it.',
+            'You can also ask us to restrict how we use it while a request or objection is being settled, or to stop using it, including for any direct marketing.',
+            'Where we rely on your consent, you can withdraw it at any time.',
+          ],
+        },
+        {
+          title: 'How to have it removed',
+          paras: [
+            'Email hello@criateur.com with the subject "Privacy request" and tell us what you would like us to do. We may need to confirm your identity. We aim to reply within [ 21 days ].',
+            'If you are not satisfied, you can complain to the Nigeria Data Protection Commission (ndpc.gov.ng).',
+          ],
+        },
+        {
+          title: 'Cookies',
+          paras: [
+            '[ We ask for your consent before using non-essential cookies. You can change your choice at any time. ]',
+          ],
+        },
+        {
+          title: 'Data in the platform',
+          paras: [
+            'This policy covers our website. Manufacturers retain ownership of the batch records, SOPs, formulations and quality data they enter into Criateur during pilots and production use.',
+            'Our agreement with each manufacturer covers how we handle that data. To request a data processing agreement, email hello@criateur.com.',
+          ],
+        },
+        {
+          title: 'Changes to this policy',
+          paras: ['We will post any changes on this page and update the date at the top.'],
+        },
+      ],
+    },
+  ],
+  //  Same as Legal and Privacy: a legal page carries no closing call to action.
+  closing: false,
+};
+
 export const COMPANY_PAGES: CompanyPageContent[] = [
   about,
   ourApproach,
-  advisors,
   pilotProgramme,
   careers,
   contact,
   securityAndTrust,
   legalAndPrivacy,
+  privacyPolicy,
 ];
