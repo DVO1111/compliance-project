@@ -494,14 +494,22 @@ export const legalAndPrivacy: CompanyPageContent = {
  * shorter one says only that staff and trusted providers can see it. The
  * taller is transcribed here on the reasoning that it is a superset and
  * says more rather than less about where data goes — but that is a guess
- * about which draft is current, and it should be confirmed before this
- * page is published.
+ * about which draft is current, and the page went live before it could
+ * be confirmed. One detail argues the other way and is worth weighing:
+ * the SHORTER draft carries a real date, "December 27, 2026", where the
+ * taller one still says "[date of publication]". If the shorter one
+ * turns out to be the current draft, this page is transcribed from the
+ * wrong one and the sections differ, so it is worth settling.
  *
- * NOT READY TO BE PUBLIC AS IT STANDS. A privacy notice carrying visible
- * placeholders is worse than no page, because it reads as the policy
- * while telling a reader nothing they could rely on. It is built so the
- * site matches the design and so the remaining gaps are visible and
- * countable; it should not go out until they are closed.
+ * LIVE WITH ITS PLACEHOLDERS STILL IN IT, DELIBERATELY. The concern was
+ * put to the owner — a privacy notice carrying visible placeholders
+ * reads as the policy while telling a reader nothing they could rely on
+ * — and the decision was to publish it anyway and fill the brackets in
+ * later. So the gaps above are known and accepted, not overlooked.
+ *
+ * Which means: every bracket in this page is an open item on a public
+ * page, not a note to a future editor. Closing them is the work that
+ * remains, and nothing here should be filled in by inference.
  */
 export const privacyPolicy: CompanyPageContent = {
   path: '/company/privacy-policy',
