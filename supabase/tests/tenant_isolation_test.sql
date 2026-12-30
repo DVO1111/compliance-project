@@ -367,6 +367,53 @@ BEGIN
 END $f$;
 
 
+-- ── G. the review tables carry a tenant condition too ────────────────
+--
+--  Same shape of check as F, same reason it has to assert on the POLICY
+--  rather than on a read: the fixtures here hold one role value, and the
+--  policies this guards against named role values that the local CHECK
+--  constraint does not even admit ('Legal / Compliance', 'Executive').
+--  A read-based test passes whatever those policies say, which is how
+--  seven of them survived in production while this suite was green.
+--
+--  UPDATE is included deliberately. Two of the seven were UPDATE
+--  policies, which is the difference between reading another
+--  manufacturer's review queue and changing it.
+DO $g$
+DECLARE v_bad text; n int; t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['content_submissions','legal_reviews','compliance_reports'] LOOP
+    SELECT string_agg(policyname || ' [' || cmd || ']', ', '), count(*)
+      INTO v_bad, n
+      FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename  = t
+       AND permissive = 'PERMISSIVE'
+       --  INSERT is scoped by its WITH CHECK against the parent
+       --  submission, not by a company column of its own.
+       AND cmd <> 'INSERT'
+       AND (coalesce(qual,'') || coalesce(with_check,'')) ~ '(role|_role\(\))'
+       AND (coalesce(qual,'') || coalesce(with_check,'')) NOT LIKE '%company_id%'
+       AND (coalesce(qual,'') || coalesce(with_check,'')) NOT LIKE '%is_company_member%'
+       AND (coalesce(qual,'') || coalesce(with_check,'')) NOT LIKE '%app_has_company_role%';
+
+    PERFORM ti_assert(
+      'G-' || t,
+      t || ': every role-gated permissive policy carries a tenant condition',
+      coalesce(n,0) = 0,
+      coalesce(v_bad, 'none'));
+  END LOOP;
+
+  --  And there is something there to scope, so the above is not
+  --  vacuously true because the policies vanished.
+  SELECT count(*) INTO n FROM pg_policies
+   WHERE schemaname='public'
+     AND tablename IN ('content_submissions','legal_reviews','compliance_reports');
+  PERFORM ti_assert('G1','the review tables still have policies on them',
+    n >= 10, n||' policy(ies)');
+END $g$;
+
+
 -- ── results ──────────────────────────────────────────────────────────
 SELECT set_config('request.jwt.claims','',false);
 \echo ''
